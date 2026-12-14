@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "织机 Studio",
+  "productName": "织机 · 网文辅助撰写系统",
   "version": "1.0.6",
   "identifier": "io.narrativeos.studio",
   "build": {
