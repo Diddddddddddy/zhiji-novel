@@ -269,7 +269,7 @@ const execEditCommand = (command: string) => {
 }
 
 const showAbout = async () => {
-  await ElMessageBox.alert('织机 Studio — 为长篇小说编织世界、人物与因果\n\n“经纬织文，自出机杼”', '关于 织机 Studio', {
+  await ElMessageBox.alert('织机 · 网文辅助撰写系统 — 为长篇小说编织世界、人物与因果\n\n“经纬织文，自出机杼”', '关于 织机', {
     confirmButtonText: '知道了',
   })
 }
@@ -301,10 +301,10 @@ const menuGroups = computed<TitlebarMenuGroup[]>(() => [
     id: 'app',
     label: '织机',
     items: [
-      { id: 'about', label: '关于 织机 Studio', action: showAbout },
+      { id: 'about', label: '关于 织机', action: showAbout },
       { id: 'app-sep-1', separator: true },
       { id: 'feedback', label: '问题反馈', action: openFeedback },
-      { id: 'quit', label: '退出 织机 Studio', action: closeWindow },
+      { id: 'quit', label: '退出 织机', action: closeWindow },
     ],
   },
   {
