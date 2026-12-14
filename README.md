@@ -61,7 +61,7 @@
 
 ## 四、本地快速上手指南
 
-> **关于安装方式说明**：当前项目采用 TypeScript Monorepo（前后端本地一体运行）形态，**最稳妥、开箱即用的方式是通过 `git clone` 本地启动**。后续将提供 `npx create-zhiji-studio` / npm CLI 一键拉起及 Tauri 桌面安装包（见下方路线图）。
+> **关于安装方式说明**：当前项目采用 TypeScript Monorepo（前后端本地一体运行）形态，**最稳妥、开箱即用的方式是通过 `git clone` 本地启动**。后续将提供 `npx zhiji-novel` / npm CLI 一键拉起及 Tauri 桌面安装包（见下方路线图）。
 
 ### 环境要求
 - **Node.js 22+**（需内置 `node:sqlite` 支持）
@@ -71,8 +71,8 @@
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/Diddddddddddy/zhiji-studio.git
-cd zhiji-studio
+git clone https://github.com/Diddddddddddy/zhiji-novel.git
+cd zhiji-novel
 
 # 2. 安装依赖并编译后端包
 pnpm install
@@ -126,7 +126,7 @@ pnpm exec vitest run tests/benchmarks tests/integration/w7-l01 tests/integration
 - [ ] **Wiki 自动提炼质量进一步提升**：当上游大模型限流降级到 0-LLM 兜底时，自动抽取的章节摘要与新词条提案仍偏基础（偶发提取拟声词等噪音，需人工在收件箱点「忽略」），后续将继续优化语义摘要与实体过滤。
 - [ ] **章节重命名后左侧目录零刷新同步**：目前编辑区重命名章节已同步落盘数据库，但在不刷新页面时左侧目录列表偶发保留旧缓存标题。
 - [ ] **自由灵活 Wiki 的行内防剧透块**：目前防剧透隐藏以整条词条为粒度，后续计划支持在任意自由笔记中对单个段落设置“第 N 章前隐藏”。
-- [ ] **更轻量的安装分发方式**：计划发布独立的 npm CLI 启动器（`npx zhiji-studio`）以及 Windows / macOS 预编译 Tauri 桌面客户端，降低非技术作者的安装门槛。
+- [ ] **更轻量的安装分发方式**：计划发布独立的 npm CLI 启动器（`npx zhiji-novel`）以及 Windows / macOS 预编译 Tauri 桌面客户端，降低非技术作者的安装门槛。
 - [ ] **前端响应式与细节打磨**：进一步优化小屏（`1280×800` 及以下）设置页表格与窄侧栏排版。
 
 ---
