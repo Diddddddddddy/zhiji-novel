@@ -1,0 +1,43 @@
+{
+  "name": "narrative-os",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "vitest run --workspace vitest.workspace.ts",
+    "test:golden": "vitest run --workspace vitest.workspace.ts tests/integration/golden-e2e-suite.test.ts",
+    "test:ui": "playwright test --config playwright.config.ts",
+    "test:ui:real-model": "playwright test --config playwright.config.ts tests/browser/fixed-book-real-gaps.spec.ts",
+    "test:ui:manual-new-book": "playwright test --config playwright.config.ts tests/browser/manual/bookshelf-new-project-isolated.spec.ts",
+    "test:ui:integration": "vitest run --workspace vitest.workspace.ts tests/integration/w3-l03/studio-shell-views.test.ts tests/integration/w4-l01/owned-studio-boundary.test.ts tests/integration/runtime/authoring-flow.test.ts tests/integration/w5-l09/product-e2e-author-journey.test.ts",
+    "test:semantic-benchmark": "vitest run --workspace vitest.workspace.ts tests/integration/runtime/semantic-benchmark.test.ts",
+    "test:quality-eval": "vitest run --workspace vitest.workspace.ts --project benchmarks",
+    "test:acceptance:model": "vitest run --workspace vitest.workspace.ts tests/integration/runtime/model-acceptance.test.ts",
+    "test:acceptance:desktop": "node scripts/record-acceptance-run.mjs --case desktop_dev_fixed_book --expected \"Tauri dev opens and reloads the fixed acceptance book without creating a new project\" -- node scripts/test-desktop-dev.mjs",
+    "prepare:acceptance": "node scripts/prepare-acceptance-env.mjs",
+    "test:w1-l01": "vitest run --workspace vitest.workspace.ts",
+    "typecheck": "tsc -p packages/contracts/tsconfig.json --noEmit && tsc -p packages/storage-sqlite/tsconfig.json --noEmit && tsc -p packages/kernel/tsconfig.json --noEmit && tsc -p packages/agent-adapter/tsconfig.json --noEmit && tsc -p packages/studio/tsconfig.json --noEmit && tsc -p apps/runtime/tsconfig.json --noEmit && tsc -p apps/devtools/tsconfig.json --noEmit && pnpm --filter @narrative-os/studio-app run typecheck",
+    "build": "tsc -b packages/contracts/tsconfig.json packages/storage-sqlite/tsconfig.json packages/kernel/tsconfig.json packages/agent-adapter/tsconfig.json packages/studio/tsconfig.json apps/runtime/tsconfig.json && pnpm --filter @narrative-os/studio-app build",
+    "start": "node apps/runtime/dist/main.js",
+    "dev": "node scripts/dev.mjs",
+    "dev:desktop": "pnpm --filter @narrative-os/studio-app dev:desktop",
+    "dev:testing": "node scripts/dev-testing.mjs",
+    "build:devtools": "tsc -b apps/devtools/tsconfig.json",
+    "test:dev-testing": "vitest run --workspace vitest.workspace.ts --project dev-testing",
+    "test:ui:dev-testing": "playwright test --config playwright.devtools.config.ts",
+    "verify:pi-compatibility": "node scripts/verify-pi-compatibility.mjs",
+    "verify:wave04-specs": "node scripts/verify-wave04-spec-sync.mjs",
+    "verify:wave05-manifest": "node scripts/verify-wave05-frozen-manifest.mjs",
+    "verify:cleanliness": "node scripts/verify-product-cleanliness.mjs",
+    "verify:product-cleanliness": "node scripts/verify-product-cleanliness.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "22.19.19",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}

@@ -1,0 +1,44 @@
+/* Editor-specific theme tokens (paper surface, toolbar, footer). 三套主题全量联动 */
+
+:root,
+.theme-zhiji {
+  --statusbar-bg: #F6F2EB;
+  --editor-paper-bg: #FFFDF9;
+  --editor-toolbar-bg: #F6F2EB;
+  --editor-border: #E6E0D6;
+  --editor-text: #1C1917;
+  --editor-muted: #78716C;
+  --editor-placeholder: #A8A29E;
+  --editor-btn-hover-bg: #EAE4D9;
+  --editor-btn-active-bg: #E0F1EE;
+  --editor-btn-active-color: #0F766E;
+  --editor-input-bg: #FFFFFF;
+}
+
+.theme-new {
+  --statusbar-bg: #F8FAFC;
+  --editor-paper-bg: #FFFFFF;
+  --editor-toolbar-bg: #F8FAFC;
+  --editor-border: #E2E8F0;
+  --editor-text: #172033;
+  --editor-muted: #64748B;
+  --editor-placeholder: #94A3B8;
+  --editor-btn-hover-bg: #E2E8F0;
+  --editor-btn-active-bg: #DBEAFE;
+  --editor-btn-active-color: #2563EB;
+  --editor-input-bg: #FFFFFF;
+}
+
+.theme-dark {
+  --statusbar-bg: #16191F;
+  --editor-paper-bg: #16191F;
+  --editor-toolbar-bg: #1C2028;
+  --editor-border: #2C323E;
+  --editor-text: #EAEAE7;
+  --editor-muted: #8E95A4;
+  --editor-placeholder: #5C6372;
+  --editor-btn-hover-bg: #272D38;
+  --editor-btn-active-bg: rgba(20, 184, 166, 0.18);
+  --editor-btn-active-color: #2DD4BF;
+  --editor-input-bg: #121418;
+}

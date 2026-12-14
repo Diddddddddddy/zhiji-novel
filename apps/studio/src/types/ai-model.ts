@@ -1,0 +1,49 @@
+import type { AiThinkingMode } from '@/types/user-ai-model'
+
+export type AiModelGroupCode = 'text_assist' | 'workflow_book' | 'image_generation'
+
+export interface AiModelOption {
+  /** Runtime profile id. Legacy views may still carry a numeric id until migrated. */
+  id: string | number
+  name: string
+  code: string
+  modelCode?: string
+  scene: 'text' | 'image' | string
+  provider?: string
+  description?: string
+  protocol?: string
+  baseUrl?: string
+  ownerType?: 'user'
+  isMine?: boolean
+  isDefault?: boolean
+  maxContext?: number
+  maxOutputTokens?: number
+  bypassVpn?: boolean
+  thinking?: AiThinkingMode
+  extraParams?: string
+  status?: number
+  testStatus?: number
+  lastTestAt?: string
+  lastLatency?: number | null
+  lastError?: string
+  apiKeyMask?: string
+}
+
+export interface AiModelPolicyOption {
+  groupCode: AiModelGroupCode | string
+  groupName: string
+  scene: 'text' | 'image' | string
+  defaultModelId?: number | string | null
+  selectableModelIds?: Array<number | string>
+  allowUserSelect: boolean
+  lockOnFirstUse: boolean
+  status: number
+}
+
+export interface AiModelOptionsResult {
+  policy: AiModelPolicyOption | null
+  defaultModel: AiModelOption | null
+  selectedModelCode?: string
+  selectedModel?: AiModelOption | null
+  models: AiModelOption[]
+}

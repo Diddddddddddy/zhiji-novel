@@ -1,0 +1,276 @@
+@use './nos-semantic-tokens.scss' as *;
+
+/* Workbench Shell Primitives — Unified across all 3 themes */
+.nos-workbench-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--nos-surface-0);
+  color: var(--nos-text-primary);
+  font-family: var(--nos-font-ui);
+}
+
+.nos-workbench-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 1. Activity Rail (Minimalist 4-Item Author Navigation) */
+.nos-activity-rail {
+  width: 64px;
+  min-width: 64px;
+  background-color: var(--nos-surface-2);
+  border-right: 1px solid var(--nos-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 4px;
+  z-index: 20;
+  transition: background-color var(--nos-duration) var(--nos-ease), border-color var(--nos-duration) var(--nos-ease);
+}
+
+.nos-rail-action {
+  width: 52px;
+  min-height: 44px;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: var(--nos-radius-md);
+  color: var(--nos-text-muted);
+  cursor: pointer;
+  margin-bottom: 4px;
+  transition: background-color var(--nos-duration-fast) var(--nos-ease),
+    color var(--nos-duration-fast) var(--nos-ease);
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  position: relative;
+
+  &:hover {
+    background-color: var(--nos-surface-3);
+    color: var(--nos-text-primary);
+  }
+
+  &.active {
+    background-color: var(--nos-accent-bg);
+    color: var(--nos-accent);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      background-color: var(--nos-accent);
+      border-radius: 0 2px 2px 0;
+    }
+  }
+
+  i {
+    font-size: 15px;
+  }
+
+  .rail-label {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+}
+
+.nos-rail-spacer {
+  flex: 1;
+}
+
+/* 2. Navigator Sidebar */
+.nos-navigator {
+  width: 220px;
+  min-width: 200px;
+  max-width: 320px;
+  background-color: var(--nos-surface-1);
+  border-right: 1px solid var(--nos-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width 0.2s var(--nos-ease), transform 0.2s var(--nos-ease);
+
+  &.collapsed {
+    width: 0;
+    min-width: 0;
+    border-right: none;
+  }
+}
+
+/* 3. Main Workspace */
+.nos-main-workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--nos-surface-0);
+  overflow: hidden;
+  position: relative;
+}
+
+.nos-workspace-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* 4. Pi Dock */
+.nos-pi-dock {
+  background-color: var(--nos-surface-1);
+  border-left: 1px solid var(--nos-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  z-index: 15;
+  transition: width 0.08s ease-out;
+
+  &.collapsed {
+    width: 0 !important;
+    min-width: 0 !important;
+    border-left: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .nos-pi-dock:not(.collapsed) {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 28px;
+    width: min(360px, calc(100vw - 56px)) !important;
+    box-shadow: var(--nos-shadow-lg);
+  }
+}
+
+.nos-dock-resizer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  cursor: col-resize;
+  background: transparent;
+  transition: background var(--nos-duration-fast) ease;
+  z-index: 30;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: transparent;
+    transition: background var(--nos-duration-fast) ease;
+  }
+
+  &:hover::after,
+  &.dragging::after {
+    background: var(--nos-accent);
+  }
+}
+
+/* 5. Status Bar */
+.nos-status-bar {
+  height: 28px;
+  min-height: 28px;
+  background-color: var(--nos-surface-2);
+  border-top: 1px solid var(--nos-border);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--nos-space-3);
+  font-size: 11px;
+  color: var(--nos-text-secondary);
+  user-select: none;
+  z-index: 25;
+}
+
+.nos-status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: var(--nos-space-3);
+  white-space: nowrap;
+
+  &.clickable {
+    cursor: pointer;
+    &:hover {
+      color: var(--nos-text-primary);
+    }
+  }
+}
+
+.nos-status-spacer {
+  flex: 1;
+}
+
+/* Domain Namespace Badges */
+.nos-ns-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: var(--nos-radius-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &.workspace {
+    color: var(--nos-ns-workspace);
+    background: var(--nos-ns-workspace-bg);
+    border: 1px solid var(--nos-ns-workspace-border);
+  }
+  &.design {
+    color: var(--nos-ns-design);
+    background: var(--nos-ns-design-bg);
+    border: 1px solid var(--nos-ns-design-border);
+  }
+  &.plan {
+    color: var(--nos-ns-plan);
+    background: var(--nos-ns-plan-bg);
+    border: 1px solid var(--nos-ns-plan-border);
+  }
+  &.source {
+    color: var(--nos-ns-source);
+    background: var(--nos-ns-source-bg);
+    border: 1px solid var(--nos-ns-source-border);
+  }
+  &.canon {
+    color: var(--nos-ns-canon);
+    background: var(--nos-ns-canon-bg);
+    border: 1px solid var(--nos-ns-canon-border);
+  }
+  &.evidence {
+    color: var(--nos-ns-evidence);
+    background: var(--nos-ns-evidence-bg);
+    border: 1px solid var(--nos-ns-evidence-border);
+  }
+  &.knowledge {
+    color: var(--nos-ns-knowledge);
+    background: var(--nos-ns-knowledge-bg);
+    border: 1px solid var(--nos-ns-knowledge-border);
+  }
+  &.soft {
+    color: var(--nos-ns-soft);
+    background: var(--nos-ns-soft-bg);
+    border: 1px solid var(--nos-ns-soft-border);
+  }
+}

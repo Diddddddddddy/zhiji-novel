@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": true,
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@narrative-os/contracts": ["packages/contracts/dist/index.d.ts"],
+      "@narrative-os/contracts/browser": ["packages/contracts/dist/browser.d.ts"],
+      "@narrative-os/contracts/attestation": ["packages/contracts/dist/attestation.d.ts"],
+      "@narrative-os/contracts/dev-testing": ["packages/contracts/dist/dev-testing.d.ts"],
+      "@narrative-os/kernel": ["packages/kernel/dist/index.d.ts"],
+      "@narrative-os/storage-sqlite": ["packages/storage-sqlite/dist/index.d.ts"],
+      "@narrative-os/agent-adapter": ["packages/agent-adapter/dist/index.d.ts"],
+      "@narrative-os/studio": ["packages/studio/dist/index.d.ts"]
+    }
+  }
+}

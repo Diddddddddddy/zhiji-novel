@@ -1,0 +1,6531 @@
+{
+  "schemaVersion": "dev-testing-registry-v1",
+  "registryVersion": "2026-10-18.1",
+  "runners": [
+    {
+      "runnerId": "vitest-root",
+      "kind": "VITEST",
+      "label": "Root Vitest workspace",
+      "version": "3.2.4",
+      "configPath": "vitest.workspace.ts",
+      "project": "root"
+    },
+    {
+      "runnerId": "vitest-studio",
+      "kind": "VITEST",
+      "label": "Studio Vitest (independent config)",
+      "version": "1.6.1",
+      "configPath": "apps/studio/vitest.config.ts",
+      "project": "studio"
+    },
+    {
+      "runnerId": "playwright",
+      "kind": "PLAYWRIGHT",
+      "label": "Playwright browser suite",
+      "version": "1.63.0",
+      "configPath": "playwright.config.ts",
+      "project": "browser"
+    },
+    {
+      "runnerId": "command-static",
+      "kind": "COMMAND",
+      "label": "Repository static commands",
+      "version": "repo",
+      "configPath": "package.json",
+      "project": "static"
+    },
+    {
+      "runnerId": "command-desktop",
+      "kind": "COMMAND",
+      "label": "Desktop dev/acceptance commands",
+      "version": "repo",
+      "configPath": "package.json",
+      "project": "desktop"
+    },
+    {
+      "runnerId": "semantic",
+      "kind": "SEMANTIC",
+      "label": "Semantic quality CLI",
+      "version": "repo",
+      "configPath": "scripts/evaluate-semantic-quality.mjs",
+      "project": "semantic"
+    },
+    {
+      "runnerId": "replay",
+      "kind": "REPLAY",
+      "label": "Knowledge continuity replay",
+      "version": "repo",
+      "configPath": "scripts/probe-knowledge-continuity.mjs",
+      "project": "replay"
+    }
+  ],
+  "modules": [
+    {
+      "moduleId": "source-workspace",
+      "title": "Source / 工作区 / 编辑器",
+      "leafRefs": [
+        "W1-L01",
+        "W4-L04",
+        "W5-L02",
+        "W5-L09"
+      ],
+      "dimensions": [
+        "保存",
+        "选区",
+        "Apply",
+        "上下文",
+        "提交",
+        "stale",
+        "reload"
+      ],
+      "flowIds": [
+        "F02",
+        "F03"
+      ],
+      "gaps": [
+        "F02/F03 的连续作者步骤尚未全部由单一连续套件断言。",
+        "选区/Apply 的 before-after 快照仅在部分运行中保留。"
+      ]
+    },
+    {
+      "moduleId": "compiler-semantic",
+      "title": "Compiler / 语义抽取",
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "dimensions": [
+        "schema",
+        "身份",
+        "证据",
+        "层级",
+        "gold 指标",
+        "PARTIAL"
+      ],
+      "flowIds": [
+        "F01",
+        "F03",
+        "F04"
+      ],
+      "gaps": [
+        "真实模型的 precision/recall 阈值未预先声明，不能自动宣告质量通过。",
+        "fixture gold 指标只证明协议接线，不证明模型能力。"
+      ]
+    },
+    {
+      "moduleId": "canon-review",
+      "title": "Canon / 审核 / 修订",
+      "leafRefs": [
+        "W1-L03",
+        "W1-L04",
+        "W3-L04",
+        "K01"
+      ],
+      "dimensions": [
+        "原子激活",
+        "签名",
+        "接受/拒绝",
+        "历史",
+        "恢复"
+      ],
+      "flowIds": [
+        "F01",
+        "F04"
+      ],
+      "gaps": [
+        "浏览器流程中的 Canon activation 不总是由 automatic 断言覆盖。"
+      ]
+    },
+    {
+      "moduleId": "design-plan",
+      "title": "Design / Plan / Realization",
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "dimensions": [
+        "提案",
+        "gate",
+        "绑定",
+        "实现度",
+        "重规划"
+      ],
+      "flowIds": [
+        "F01",
+        "F02"
+      ],
+      "gaps": [
+        "连续 Design -> Plan -> Apply 的浏览器套件仍需补齐完整步骤。"
+      ]
+    },
+    {
+      "moduleId": "knowledge-context",
+      "title": "角色知识 / Context",
+      "leafRefs": [
+        "W2-L03",
+        "W2-L04",
+        "K01"
+      ],
+      "dimensions": [
+        "发生/披露",
+        "fromState",
+        "POV",
+        "Reader 分离",
+        "重建"
+      ],
+      "flowIds": [
+        "F04"
+      ],
+      "gaps": [
+        "Writer prompt 消费链的独立浏览器证据需与组件回放分开呈现。"
+      ]
+    },
+    {
+      "moduleId": "pi-runtime",
+      "title": "Pi / 任务 / Skill / MCP",
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "dimensions": [
+        "prompt",
+        "权限",
+        "stream",
+        "资源",
+        "恢复",
+        "fork",
+        "取消"
+      ],
+      "flowIds": [
+        "F03",
+        "F05"
+      ],
+      "gaps": [
+        "真实 Pi 会话文件的历史关联仅对保留现场的运行可用。"
+      ]
+    },
+    {
+      "moduleId": "search-graph",
+      "title": "Search / Graph / Explorer",
+      "leafRefs": [
+        "W5-L05",
+        "W5-L06",
+        "W5-L07",
+        "W5-L08"
+      ],
+      "dimensions": [
+        "可见性",
+        "派生重建",
+        "证据与时间边界"
+      ],
+      "flowIds": [],
+      "gaps": [
+        "派生索引删除后的重建验证覆盖有限。"
+      ]
+    },
+    {
+      "moduleId": "studio-runtime",
+      "title": "Studio / Runtime / 工程边界",
+      "leafRefs": [
+        "W3-L03",
+        "W3-L04",
+        "W4-L01",
+        "W4-L02"
+      ],
+      "dimensions": [
+        "transport",
+        "启动",
+        "origin",
+        "配置",
+        "公共入口"
+      ],
+      "flowIds": [
+        "F02",
+        "F06"
+      ],
+      "gaps": [
+        "动态端口与双 origin 的完整端到端验收由本测试台自身新增验证承担。"
+      ]
+    },
+    {
+      "moduleId": "full-flow",
+      "title": "全流程",
+      "leafRefs": [
+        "W5-L09",
+        "W4-L03",
+        "K01"
+      ],
+      "dimensions": [
+        "F01 协议闭环",
+        "F02 作者 UI fixture",
+        "F03 作者 UI real-model",
+        "F04 知识连续性",
+        "F05 人工验收",
+        "F06 桌面流程"
+      ],
+      "flowIds": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "gaps": [
+        "F02/F03 的连续关键步骤尚未全部补齐；独立模块测试通过不能相加为全流程通过。",
+        "F04 的作者决策可能由 gold 模拟，必须与真实作者审阅分开呈现。"
+      ]
+    },
+    {
+      "moduleId": "engineering-compat",
+      "title": "工程兼容 / 桌面",
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "dimensions": [
+        "typecheck/build",
+        "Pi/spec/cleanliness checks",
+        "desktop scripts"
+      ],
+      "flowIds": [
+        "F06"
+      ],
+      "gaps": [
+        "不同机器的桌面 runner 可用性需 capability 检测，不能伪造跨平台支持。"
+      ]
+    },
+    {
+      "moduleId": "semantic",
+      "title": "模型评测",
+      "leafRefs": [
+        "K01",
+        "W1-L02"
+      ],
+      "dimensions": [
+        "strict span",
+        "supported joint",
+        "assertion/entity linking",
+        "PARTIAL/unknown",
+        "调用失败",
+        "token"
+      ],
+      "flowIds": [
+        "F03",
+        "F04"
+      ],
+      "gaps": [
+        "没有预先阈值时 quality verdict 只能是 INCONCLUSIVE/未设阈值。"
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "suiteId": "suite.pi-runtime.studio-src-services-pi-workbench-client",
+      "version": "1",
+      "title": "pi-workbench-client",
+      "purpose": "执行 apps/studio/src/services/pi-workbench-client.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "apps/studio/src/services/pi-workbench-client.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.source-workspace.studio-src-stores-working-context-version",
+      "version": "1",
+      "title": "working-context-version",
+      "purpose": "执行 apps/studio/src/stores/working-context-version.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "source-workspace"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L01",
+        "W4-L04",
+        "W5-L02",
+        "W5-L09"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "apps/studio/src/stores/working-context-version.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.source-workspace.studio-tests-nos-proposal-diff",
+      "version": "1",
+      "title": "nos-proposal-diff",
+      "purpose": "执行 apps/studio/tests/nos-proposal-diff.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "source-workspace"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L01",
+        "W4-L04",
+        "W5-L02",
+        "W5-L09"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-studio",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "apps/studio/tests/nos-proposal-diff.test.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.full-flow.fixed-book-layout",
+      "version": "1",
+      "title": "fixed-book-layout",
+      "purpose": "执行 tests/browser/fixed-book-layout.spec.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "full-flow"
+      ],
+      "flowId": "F02",
+      "leafRefs": [
+        "W5-L09",
+        "W4-L03",
+        "K01"
+      ],
+      "runner": "PLAYWRIGHT",
+      "runnerId": "playwright",
+      "supportedModes": [
+        "BROWSER_FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/browser/fixed-book-layout.spec.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "DATA_DIR",
+          "description": "需要隔离的 acceptance-evidence 数据副本",
+          "required": true
+        },
+        {
+          "kind": "PORT",
+          "description": "需要本次运行分配的 UI/Runtime 端口",
+          "required": true
+        },
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "TRACE",
+          "description": "Playwright trace",
+          "required": true
+        },
+        {
+          "kind": "SCREENSHOT",
+          "description": "失败截图",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr 日志",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.full-flow.fixed-book-plan-fixture",
+      "version": "1",
+      "title": "fixed-book-plan-fixture",
+      "purpose": "执行 tests/browser/fixed-book-plan-fixture.spec.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "full-flow"
+      ],
+      "flowId": "F02",
+      "leafRefs": [
+        "W5-L09",
+        "W4-L03",
+        "K01"
+      ],
+      "runner": "PLAYWRIGHT",
+      "runnerId": "playwright",
+      "supportedModes": [
+        "BROWSER_FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/browser/fixed-book-plan-fixture.spec.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "DATA_DIR",
+          "description": "需要隔离的 acceptance-evidence 数据副本",
+          "required": true
+        },
+        {
+          "kind": "PORT",
+          "description": "需要本次运行分配的 UI/Runtime 端口",
+          "required": true
+        },
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "TRACE",
+          "description": "Playwright trace",
+          "required": true
+        },
+        {
+          "kind": "SCREENSHOT",
+          "description": "失败截图",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr 日志",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.full-flow.fixed-book-real-gaps",
+      "version": "1",
+      "title": "fixed-book-real-gaps",
+      "purpose": "执行 tests/browser/fixed-book-real-gaps.spec.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "full-flow"
+      ],
+      "flowId": "F03",
+      "leafRefs": [
+        "W5-L09",
+        "W4-L03",
+        "K01"
+      ],
+      "runner": "PLAYWRIGHT",
+      "runnerId": "playwright",
+      "supportedModes": [
+        "BROWSER_MODEL"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/browser/fixed-book-real-gaps.spec.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "DATA_DIR",
+          "description": "需要隔离的 acceptance-evidence 数据副本",
+          "required": true
+        },
+        {
+          "kind": "PORT",
+          "description": "需要本次运行分配的 UI/Runtime 端口",
+          "required": true
+        },
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "TRACE",
+          "description": "Playwright trace",
+          "required": true
+        },
+        {
+          "kind": "SCREENSHOT",
+          "description": "失败截图",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr 日志",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.full-flow.fixed-book-recovery",
+      "version": "1",
+      "title": "fixed-book-recovery",
+      "purpose": "执行 tests/browser/fixed-book-recovery.spec.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "full-flow"
+      ],
+      "flowId": "F02",
+      "leafRefs": [
+        "W5-L09",
+        "W4-L03",
+        "K01"
+      ],
+      "runner": "PLAYWRIGHT",
+      "runnerId": "playwright",
+      "supportedModes": [
+        "BROWSER_FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/browser/fixed-book-recovery.spec.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "DATA_DIR",
+          "description": "需要隔离的 acceptance-evidence 数据副本",
+          "required": true
+        },
+        {
+          "kind": "PORT",
+          "description": "需要本次运行分配的 UI/Runtime 端口",
+          "required": true
+        },
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "TRACE",
+          "description": "Playwright trace",
+          "required": true
+        },
+        {
+          "kind": "SCREENSHOT",
+          "description": "失败截图",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr 日志",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.knowledge-context.knowledge-author-decisions",
+      "version": "1",
+      "title": "knowledge-author-decisions",
+      "purpose": "执行 tests/browser/knowledge-author-decisions.spec.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "knowledge-context"
+      ],
+      "flowId": "F04",
+      "leafRefs": [
+        "W2-L03",
+        "W2-L04",
+        "K01"
+      ],
+      "runner": "PLAYWRIGHT",
+      "runnerId": "playwright",
+      "supportedModes": [
+        "BROWSER_FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/browser/knowledge-author-decisions.spec.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "DATA_DIR",
+          "description": "需要隔离的 acceptance-evidence 数据副本",
+          "required": true
+        },
+        {
+          "kind": "PORT",
+          "description": "需要本次运行分配的 UI/Runtime 端口",
+          "required": true
+        },
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "TRACE",
+          "description": "Playwright trace",
+          "required": true
+        },
+        {
+          "kind": "SCREENSHOT",
+          "description": "失败截图",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr 日志",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.full-flow.manual-bookshelf-new-project-isolated",
+      "version": "1",
+      "title": "bookshelf-new-project-isolated",
+      "purpose": "执行 tests/browser/manual/bookshelf-new-project-isolated.spec.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "full-flow"
+      ],
+      "flowId": "F05",
+      "leafRefs": [
+        "W5-L09",
+        "W4-L03",
+        "K01"
+      ],
+      "runner": "PLAYWRIGHT",
+      "runnerId": "playwright",
+      "supportedModes": [
+        "MANUAL"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/browser/manual/bookshelf-new-project-isolated.spec.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "MANUAL",
+          "description": "需要作者/开发者人工执行并记录判断",
+          "required": true
+        },
+        {
+          "kind": "DATA_DIR",
+          "description": "需要隔离的 acceptance-evidence 数据副本",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "TRACE",
+          "description": "Playwright trace",
+          "required": true
+        },
+        {
+          "kind": "SCREENSHOT",
+          "description": "失败截图",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr 日志",
+          "required": true
+        },
+        {
+          "kind": "MANUAL_NOTE",
+          "description": "人工验收步骤与判断",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.full-flow.optimization-audit",
+      "version": "1",
+      "title": "optimization-audit",
+      "purpose": "执行 tests/browser/optimization-audit.spec.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "full-flow"
+      ],
+      "flowId": "F02",
+      "leafRefs": [
+        "W5-L09",
+        "W4-L03",
+        "K01"
+      ],
+      "runner": "PLAYWRIGHT",
+      "runnerId": "playwright",
+      "supportedModes": [
+        "BROWSER_FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/browser/optimization-audit.spec.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "DATA_DIR",
+          "description": "需要隔离的 acceptance-evidence 数据副本",
+          "required": true
+        },
+        {
+          "kind": "PORT",
+          "description": "需要本次运行分配的 UI/Runtime 端口",
+          "required": true
+        },
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "TRACE",
+          "description": "Playwright trace",
+          "required": true
+        },
+        {
+          "kind": "SCREENSHOT",
+          "description": "失败截图",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr 日志",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.source-workspace.pi-left-workspace",
+      "version": "1",
+      "title": "pi-left-workspace",
+      "purpose": "执行 tests/browser/pi-left-workspace.spec.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "source-workspace"
+      ],
+      "flowId": "F02",
+      "leafRefs": [
+        "W1-L01",
+        "W4-L04",
+        "W5-L02",
+        "W5-L09"
+      ],
+      "runner": "PLAYWRIGHT",
+      "runnerId": "playwright",
+      "supportedModes": [
+        "BROWSER_FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/browser/pi-left-workspace.spec.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "DATA_DIR",
+          "description": "需要隔离的 acceptance-evidence 数据副本",
+          "required": true
+        },
+        {
+          "kind": "PORT",
+          "description": "需要本次运行分配的 UI/Runtime 端口",
+          "required": true
+        },
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "TRACE",
+          "description": "Playwright trace",
+          "required": true
+        },
+        {
+          "kind": "SCREENSHOT",
+          "description": "失败截图",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr 日志",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.full-flow.golden-e2e-suite",
+      "version": "1",
+      "title": "golden-e2e-suite",
+      "purpose": "执行 tests/integration/golden-e2e-suite.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "full-flow"
+      ],
+      "flowId": "F01",
+      "leafRefs": [
+        "W5-L09",
+        "W4-L03",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/golden-e2e-suite.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "SNAPSHOT",
+          "description": "目标对象 before/after 快照",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.engineering-compat.m04-spec-conformance-audit",
+      "version": "1",
+      "title": "m04-spec-conformance-audit",
+      "purpose": "执行 tests/integration/m04-spec-conformance-audit.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/m04-spec-conformance-audit.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.source-workspace.runtime-authoring-flow",
+      "version": "1",
+      "title": "authoring-flow",
+      "purpose": "执行 tests/integration/runtime/authoring-flow.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "source-workspace"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L01",
+        "W4-L04",
+        "W5-L02",
+        "W5-L09"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/authoring-flow.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.source-workspace.runtime-bridge-contract",
+      "version": "1",
+      "title": "bridge-contract",
+      "purpose": "执行 tests/integration/runtime/bridge-contract.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "source-workspace"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L01",
+        "W4-L04",
+        "W5-L02",
+        "W5-L09"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/bridge-contract.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.compiler-semantic.runtime-chapter-audit-entry-parity",
+      "version": "1",
+      "title": "chapter-audit-entry-parity",
+      "purpose": "执行 tests/integration/runtime/chapter-audit-entry-parity.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "compiler-semantic"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/chapter-audit-entry-parity.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.compiler-semantic.runtime-chapter-audit-full",
+      "version": "1",
+      "title": "chapter-audit-full",
+      "purpose": "执行 tests/integration/runtime/chapter-audit-full.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "compiler-semantic"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/chapter-audit-full.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.compiler-semantic.runtime-chapter-audit",
+      "version": "1",
+      "title": "chapter-audit",
+      "purpose": "执行 tests/integration/runtime/chapter-audit.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "compiler-semantic"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/chapter-audit.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.design-plan.runtime-draft-replan-service",
+      "version": "1",
+      "title": "draft-replan-service",
+      "purpose": "执行 tests/integration/runtime/draft-replan-service.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "design-plan"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/draft-replan-service.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.design-plan.runtime-drift-replan",
+      "version": "1",
+      "title": "drift-replan",
+      "purpose": "执行 tests/integration/runtime/drift-replan.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "design-plan"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/drift-replan.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.canon-review.runtime-knowledge-authority-closure",
+      "version": "1",
+      "title": "knowledge-authority-closure",
+      "purpose": "执行 tests/integration/runtime/knowledge-authority-closure.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "canon-review"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L03",
+        "W1-L04",
+        "W3-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/knowledge-authority-closure.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.semantic.runtime-model-acceptance",
+      "version": "1",
+      "title": "model-acceptance",
+      "purpose": "执行 tests/integration/runtime/model-acceptance.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "semantic"
+      ],
+      "flowId": "F03",
+      "leafRefs": [
+        "K01",
+        "W1-L02"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "MODEL_EVALUATION"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/model-acceptance.test.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "MODEL_PROFILE",
+          "description": "需要已配置且启用的模型 profile",
+          "required": true
+        },
+        {
+          "kind": "CREDENTIAL",
+          "description": "需要受控凭据来源",
+          "required": true
+        },
+        {
+          "kind": "DATASET",
+          "description": "需要明确 dataset identity",
+          "required": true
+        },
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": " ASSERTION",
+          "required": true
+        },
+        {
+          "kind": "REQUEST_RESPONSE",
+          "description": "逐例请求/响应",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.runtime-natural-language-skill-attachment",
+      "version": "1",
+      "title": "natural-language-skill-attachment",
+      "purpose": "执行 tests/integration/runtime/natural-language-skill-attachment.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/natural-language-skill-attachment.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.runtime-pi-provider-compatibility",
+      "version": "1",
+      "title": "pi-provider-compatibility",
+      "purpose": "执行 tests/integration/runtime/pi-provider-compatibility.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/pi-provider-compatibility.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.compiler-semantic.runtime-predicate-canonicalization",
+      "version": "1",
+      "title": "predicate-canonicalization",
+      "purpose": "执行 tests/integration/runtime/predicate-canonicalization.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "compiler-semantic"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/predicate-canonicalization.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.runtime-prompt-registry",
+      "version": "1",
+      "title": "prompt-registry",
+      "purpose": "执行 tests/integration/runtime/prompt-registry.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/prompt-registry.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.canon-review.runtime-retcon-restoration",
+      "version": "1",
+      "title": "retcon-restoration",
+      "purpose": "执行 tests/integration/runtime/retcon-restoration.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "canon-review"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L03",
+        "W1-L04",
+        "W3-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/retcon-restoration.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.canon-review.runtime-review-recovery",
+      "version": "1",
+      "title": "review-recovery",
+      "purpose": "执行 tests/integration/runtime/review-recovery.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "canon-review"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L03",
+        "W1-L04",
+        "W3-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/review-recovery.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.studio-runtime.runtime-runtime-startup",
+      "version": "1",
+      "title": "runtime-startup",
+      "purpose": "执行 tests/integration/runtime/runtime-startup.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "studio-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L03",
+        "W3-L04",
+        "W4-L01",
+        "W4-L02"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/runtime-startup.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.compiler-semantic.runtime-semantic-benchmark",
+      "version": "1",
+      "title": "semantic-benchmark",
+      "purpose": "执行 tests/integration/runtime/semantic-benchmark.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "compiler-semantic"
+      ],
+      "flowId": "F03",
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "MODEL_EVALUATION"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/semantic-benchmark.test.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "MODEL_PROFILE",
+          "description": "需要已配置且启用的模型 profile",
+          "required": true
+        },
+        {
+          "kind": "CREDENTIAL",
+          "description": "需要受控凭据来源",
+          "required": true
+        },
+        {
+          "kind": "DATASET",
+          "description": "需要明确 dataset identity",
+          "required": true
+        },
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "REQUEST_RESPONSE",
+          "description": "逐例请求/响应",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.compiler-semantic.runtime-semantic-canon-boundary",
+      "version": "1",
+      "title": "semantic-canon-boundary",
+      "purpose": "执行 tests/integration/runtime/semantic-canon-boundary.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "compiler-semantic"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/semantic-canon-boundary.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.compiler-semantic.runtime-semantic-quality-scoring",
+      "version": "1",
+      "title": "semantic-quality-scoring",
+      "purpose": "执行 tests/integration/runtime/semantic-quality-scoring.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "compiler-semantic"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/semantic-quality-scoring.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.compiler-semantic.runtime-semantic-recipes",
+      "version": "1",
+      "title": "semantic-recipes",
+      "purpose": "执行 tests/integration/runtime/semantic-recipes.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "compiler-semantic"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/semantic-recipes.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.studio-runtime.runtime-session-origin",
+      "version": "1",
+      "title": "session-origin",
+      "purpose": "执行 tests/integration/runtime/session-origin.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "studio-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L03",
+        "W3-L04",
+        "W4-L01",
+        "W4-L02"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/runtime/session-origin.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.source-workspace.w1-l01-source-identity",
+      "version": "1",
+      "title": "source-identity",
+      "purpose": "执行 tests/integration/w1-l01/source-identity.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "source-workspace"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L01",
+        "W4-L04",
+        "W5-L02",
+        "W5-L09"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w1-l01/source-identity.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.compiler-semantic.w1-l02-compile-validation",
+      "version": "1",
+      "title": "compile-validation",
+      "purpose": "执行 tests/integration/w1-l02/compile-validation.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "compiler-semantic"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w1-l02/compile-validation.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.compiler-semantic.w1-l02-finding-resolution-adversarial",
+      "version": "1",
+      "title": "finding-resolution-adversarial",
+      "purpose": "执行 tests/integration/w1-l02/finding-resolution-adversarial.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "compiler-semantic"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w1-l02/finding-resolution-adversarial.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.compiler-semantic.w1-l02-identity-resolution-adversarial",
+      "version": "1",
+      "title": "identity-resolution-adversarial",
+      "purpose": "执行 tests/integration/w1-l02/identity-resolution-adversarial.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "compiler-semantic"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L02",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w1-l02/identity-resolution-adversarial.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.canon-review.w1-l03-canon-state",
+      "version": "1",
+      "title": "canon-state",
+      "purpose": "执行 tests/integration/w1-l03/canon-state.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "canon-review"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L03",
+        "W1-L04",
+        "W3-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w1-l03/canon-state.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.canon-review.w1-l04-retcon-effective-history",
+      "version": "1",
+      "title": "retcon-effective-history",
+      "purpose": "执行 tests/integration/w1-l04/retcon-effective-history.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "canon-review"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L03",
+        "W1-L04",
+        "W3-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w1-l04/retcon-effective-history.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.canon-review.w1-l04-retcon-impact",
+      "version": "1",
+      "title": "retcon-impact",
+      "purpose": "执行 tests/integration/w1-l04/retcon-impact.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "canon-review"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L03",
+        "W1-L04",
+        "W3-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w1-l04/retcon-impact.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.full-flow.w1-m04-end-to-end",
+      "version": "1",
+      "title": "w1-m04-end-to-end",
+      "purpose": "执行 tests/integration/w1-m04-end-to-end.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "full-flow"
+      ],
+      "flowId": "F01",
+      "leafRefs": [
+        "W5-L09",
+        "W4-L03",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w1-m04-end-to-end.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "SNAPSHOT",
+          "description": "目标对象 before/after 快照",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.knowledge-context.w2-e2e-retcon-context-refresh",
+      "version": "1",
+      "title": "retcon-context-refresh",
+      "purpose": "执行 tests/integration/w2-e2e/retcon-context-refresh.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "knowledge-context"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L03",
+        "W2-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w2-e2e/retcon-context-refresh.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.full-flow.w2-e2e-wave2-end-to-end",
+      "version": "1",
+      "title": "wave2-end-to-end",
+      "purpose": "执行 tests/integration/w2-e2e/wave2-end-to-end.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "full-flow"
+      ],
+      "flowId": "F01",
+      "leafRefs": [
+        "W5-L09",
+        "W4-L03",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w2-e2e/wave2-end-to-end.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "SNAPSHOT",
+          "description": "目标对象 before/after 快照",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.design-plan.w2-l01-design-gate-adversarial",
+      "version": "1",
+      "title": "design-gate-adversarial",
+      "purpose": "执行 tests/integration/w2-l01/design-gate-adversarial.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "design-plan"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w2-l01/design-gate-adversarial.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.design-plan.w2-l01-workspace-design",
+      "version": "1",
+      "title": "workspace-design",
+      "purpose": "执行 tests/integration/w2-l01/workspace-design.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "design-plan"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w2-l01/workspace-design.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.design-plan.w2-l02-plan-gate-adversarial",
+      "version": "1",
+      "title": "plan-gate-adversarial",
+      "purpose": "执行 tests/integration/w2-l02/plan-gate-adversarial.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "design-plan"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w2-l02/plan-gate-adversarial.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.design-plan.w2-l02-plan-realization",
+      "version": "1",
+      "title": "plan-realization",
+      "purpose": "执行 tests/integration/w2-l02/plan-realization.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "design-plan"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w2-l02/plan-realization.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.knowledge-context.w2-l03-knowledge-history-rebuild",
+      "version": "1",
+      "title": "knowledge-history-rebuild",
+      "purpose": "执行 tests/integration/w2-l03/knowledge-history-rebuild.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "knowledge-context"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L03",
+        "W2-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w2-l03/knowledge-history-rebuild.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.knowledge-context.w2-l03-temporal-knowledge",
+      "version": "1",
+      "title": "temporal-knowledge",
+      "purpose": "执行 tests/integration/w2-l03/temporal-knowledge.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "knowledge-context"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L03",
+        "W2-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w2-l03/temporal-knowledge.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.knowledge-context.w2-l04-context-compiler",
+      "version": "1",
+      "title": "context-compiler",
+      "purpose": "执行 tests/integration/w2-l04/context-compiler.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "knowledge-context"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L03",
+        "W2-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w2-l04/context-compiler.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.engineering-compat.w2-spec-conformance-audit",
+      "version": "1",
+      "title": "w2-spec-conformance-audit",
+      "purpose": "执行 tests/integration/w2-spec-conformance-audit.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w2-spec-conformance-audit.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.w3-l01-final-authority-adversarial",
+      "version": "1",
+      "title": "final-authority-adversarial",
+      "purpose": "执行 tests/integration/w3-l01/final-authority-adversarial.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w3-l01/final-authority-adversarial.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.w3-l01-openai-model-provider-protocol",
+      "version": "1",
+      "title": "openai-model-provider-protocol",
+      "purpose": "执行 tests/integration/w3-l01/openai-model-provider-protocol.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w3-l01/openai-model-provider-protocol.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.w3-l01-pi-agent-adapter",
+      "version": "1",
+      "title": "pi-agent-adapter",
+      "purpose": "执行 tests/integration/w3-l01/pi-agent-adapter.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w3-l01/pi-agent-adapter.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.w3-l02-durable-operations",
+      "version": "1",
+      "title": "durable-operations",
+      "purpose": "执行 tests/integration/w3-l02/durable-operations.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w3-l02/durable-operations.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.w3-l02-effect-crash-recovery",
+      "version": "1",
+      "title": "effect-crash-recovery",
+      "purpose": "执行 tests/integration/w3-l02/effect-crash-recovery.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w3-l02/effect-crash-recovery.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.w3-l02-final-durability-adversarial",
+      "version": "1",
+      "title": "final-durability-adversarial",
+      "purpose": "执行 tests/integration/w3-l02/final-durability-adversarial.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w3-l02/final-durability-adversarial.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.w3-l02-pi-operation-integration",
+      "version": "1",
+      "title": "pi-operation-integration",
+      "purpose": "执行 tests/integration/w3-l02/pi-operation-integration.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w3-l02/pi-operation-integration.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.studio-runtime.w3-l03-studio-shell-views",
+      "version": "1",
+      "title": "studio-shell-views",
+      "purpose": "执行 tests/integration/w3-l03/studio-shell-views.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "studio-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L03",
+        "W3-L04",
+        "W4-L01",
+        "W4-L02"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w3-l03/studio-shell-views.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.canon-review.w3-l04-author-review-collaboration",
+      "version": "1",
+      "title": "author-review-collaboration",
+      "purpose": "执行 tests/integration/w3-l04/author-review-collaboration.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "canon-review"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L03",
+        "W1-L04",
+        "W3-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w3-l04/author-review-collaboration.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.canon-review.w3-l04-final-review-authority-adversarial",
+      "version": "1",
+      "title": "final-review-authority-adversarial",
+      "purpose": "执行 tests/integration/w3-l04/final-review-authority-adversarial.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "canon-review"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L03",
+        "W1-L04",
+        "W3-L04",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w3-l04/final-review-authority-adversarial.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.engineering-compat.w3-spec-conformance-audit",
+      "version": "1",
+      "title": "w3-spec-conformance-audit",
+      "purpose": "执行 tests/integration/w3-spec-conformance-audit.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w3-spec-conformance-audit.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.studio-runtime.w4-l01-http-transport-fetch-binding",
+      "version": "1",
+      "title": "http-transport-fetch-binding",
+      "purpose": "执行 tests/integration/w4-l01/http-transport-fetch-binding.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "studio-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L03",
+        "W3-L04",
+        "W4-L01",
+        "W4-L02"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w4-l01/http-transport-fetch-binding.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.studio-runtime.w4-l01-owned-studio-boundary",
+      "version": "1",
+      "title": "owned-studio-boundary",
+      "purpose": "执行 tests/integration/w4-l01/owned-studio-boundary.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "studio-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L03",
+        "W3-L04",
+        "W4-L01",
+        "W4-L02"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w4-l01/owned-studio-boundary.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.studio-runtime.w4-l02-model-settings-health",
+      "version": "1",
+      "title": "model-settings-health",
+      "purpose": "执行 tests/integration/w4-l02/model-settings-health.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "studio-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L03",
+        "W3-L04",
+        "W4-L01",
+        "W4-L02"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w4-l02/model-settings-health.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.studio-runtime.w4-l02-studio-narrative-ai-boundary",
+      "version": "1",
+      "title": "studio-narrative-ai-boundary",
+      "purpose": "执行 tests/integration/w4-l02/studio-narrative-ai-boundary.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "studio-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L03",
+        "W3-L04",
+        "W4-L01",
+        "W4-L02"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w4-l02/studio-narrative-ai-boundary.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.design-plan.w4-l03-agent-console-lifecycle",
+      "version": "1",
+      "title": "agent-console-lifecycle",
+      "purpose": "执行 tests/integration/w4-l03/agent-console-lifecycle.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "design-plan"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w4-l03/agent-console-lifecycle.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.design-plan.w4-l03-design-studio-boundary",
+      "version": "1",
+      "title": "design-studio-boundary",
+      "purpose": "执行 tests/integration/w4-l03/design-studio-boundary.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "design-plan"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w4-l03/design-studio-boundary.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.design-plan.w4-l03-domain-proposal-flow",
+      "version": "1",
+      "title": "domain-proposal-flow",
+      "purpose": "执行 tests/integration/w4-l03/domain-proposal-flow.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "design-plan"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w4-l03/domain-proposal-flow.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.design-plan.w4-l03-native-workspace-boundary",
+      "version": "1",
+      "title": "native-workspace-boundary",
+      "purpose": "执行 tests/integration/w4-l03/native-workspace-boundary.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "design-plan"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w4-l03/native-workspace-boundary.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.design-plan.w4-l03-plan-studio-boundary",
+      "version": "1",
+      "title": "plan-studio-boundary",
+      "purpose": "执行 tests/integration/w4-l03/plan-studio-boundary.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "design-plan"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W2-L01",
+        "W2-L02",
+        "W4-L03",
+        "W5-L04"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w4-l03/plan-studio-boundary.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.studio-runtime.w4-l04-architecture-boundary",
+      "version": "1",
+      "title": "architecture-boundary",
+      "purpose": "执行 tests/integration/w4-l04/architecture-boundary.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "studio-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L03",
+        "W3-L04",
+        "W4-L01",
+        "W4-L02"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w4-l04/architecture-boundary.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.source-workspace.w4-l04-offline-draft-reconciliation",
+      "version": "1",
+      "title": "offline-draft-reconciliation",
+      "purpose": "执行 tests/integration/w4-l04/offline-draft-reconciliation.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "source-workspace"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L01",
+        "W4-L04",
+        "W5-L02",
+        "W5-L09"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w4-l04/offline-draft-reconciliation.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.w5-l01-pi-resource-diagnostics",
+      "version": "1",
+      "title": "pi-resource-diagnostics",
+      "purpose": "执行 tests/integration/w5-l01/pi-resource-diagnostics.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l01/pi-resource-diagnostics.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.w5-l01-pi-session-harness",
+      "version": "1",
+      "title": "pi-session-harness",
+      "purpose": "执行 tests/integration/w5-l01/pi-session-harness.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l01/pi-session-harness.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.w5-l01-pi-task-cancellation",
+      "version": "1",
+      "title": "pi-task-cancellation",
+      "purpose": "执行 tests/integration/w5-l01/pi-task-cancellation.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l01/pi-task-cancellation.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.source-workspace.w5-l02-working-context-artifact-bridge",
+      "version": "1",
+      "title": "working-context-artifact-bridge",
+      "purpose": "执行 tests/integration/w5-l02/working-context-artifact-bridge.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "source-workspace"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L01",
+        "W4-L04",
+        "W5-L02",
+        "W5-L09"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l02/working-context-artifact-bridge.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.source-workspace.w5-l02-working-copy-changes",
+      "version": "1",
+      "title": "working-copy-changes",
+      "purpose": "执行 tests/integration/w5-l02/working-copy-changes.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "source-workspace"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L01",
+        "W4-L04",
+        "W5-L02",
+        "W5-L09"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l02/working-copy-changes.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.pi-runtime.w5-l03-unified-workbench-pi-dock",
+      "version": "1",
+      "title": "unified-workbench-pi-dock",
+      "purpose": "执行 tests/integration/w5-l03/unified-workbench-pi-dock.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "pi-runtime"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W3-L01",
+        "W3-L02",
+        "W5-L01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l03/unified-workbench-pi-dock.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.source-workspace.w5-l04-structured-proposal-narrative-boundary",
+      "version": "1",
+      "title": "structured-proposal-narrative-boundary",
+      "purpose": "执行 tests/integration/w5-l04/structured-proposal-narrative-boundary.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "source-workspace"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W1-L01",
+        "W4-L04",
+        "W5-L02",
+        "W5-L09"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l04/structured-proposal-narrative-boundary.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.search-graph.w5-l05-narrative-retrieval-index",
+      "version": "1",
+      "title": "narrative-retrieval-index",
+      "purpose": "执行 tests/integration/w5-l05/narrative-retrieval-index.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "search-graph"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W5-L05",
+        "W5-L06",
+        "W5-L07",
+        "W5-L08"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l05/narrative-retrieval-index.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.search-graph.w5-l06-derived-narrative-graph",
+      "version": "1",
+      "title": "derived-narrative-graph",
+      "purpose": "执行 tests/integration/w5-l06/derived-narrative-graph.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "search-graph"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W5-L05",
+        "W5-L06",
+        "W5-L07",
+        "W5-L08"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l06/derived-narrative-graph.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.search-graph.w5-l06-derived-projection-atomicity",
+      "version": "1",
+      "title": "derived-projection-atomicity",
+      "purpose": "执行 tests/integration/w5-l06/derived-projection-atomicity.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "search-graph"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W5-L05",
+        "W5-L06",
+        "W5-L07",
+        "W5-L08"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l06/derived-projection-atomicity.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.search-graph.w5-l07-narrative-explore-pipeline",
+      "version": "1",
+      "title": "narrative-explore-pipeline",
+      "purpose": "执行 tests/integration/w5-l07/narrative-explore-pipeline.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "search-graph"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W5-L05",
+        "W5-L06",
+        "W5-L07",
+        "W5-L08"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l07/narrative-explore-pipeline.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.search-graph.w5-l08-narrative-explorer-views",
+      "version": "1",
+      "title": "narrative-explorer-views",
+      "purpose": "执行 tests/integration/w5-l08/narrative-explorer-views.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "search-graph"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "W5-L05",
+        "W5-L06",
+        "W5-L07",
+        "W5-L08"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l08/narrative-explorer-views.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.full-flow.w5-l09-product-e2e-author-journey",
+      "version": "1",
+      "title": "product-e2e-author-journey",
+      "purpose": "执行 tests/integration/w5-l09/product-e2e-author-journey.test.ts 的 runner 断言；实施登记前已核对文件存在，不按文件名推断整条业务链覆盖。",
+      "moduleIds": [
+        "full-flow"
+      ],
+      "flowId": "F02",
+      "leafRefs": [
+        "W5-L09",
+        "W4-L03",
+        "K01"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/integration/w5-l09/product-e2e-author-journey.test.ts"
+        }
+      ],
+      "prerequisites": [],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "runner 原始 JSON 结果",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言结果",
+          "required": true
+        },
+        {
+          "kind": "SNAPSHOT",
+          "description": "目标对象 before/after 快照",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "执行该文件的 runner 断言并记录逐例结果",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对产物、目标/范围与未修改区域（实施审查时按测试体确认）",
+          "asserted": false
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    },
+    {
+      "suiteId": "suite.engineering.typecheck",
+      "version": "1",
+      "title": "Typecheck",
+      "purpose": "运行仓库 typecheck；与业务效果分开记录。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "COMMAND",
+      "runnerId": "command-static",
+      "supportedModes": [
+        "STATIC"
+      ],
+      "selectors": [],
+      "prerequisites": [
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "命令退出码与原始日志",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "step-1",
+          "description": "Contracts/Storage/Kernel/Agent/Studio/Runtime tsc --noEmit",
+          "asserted": true
+        },
+        {
+          "stepId": "step-2",
+          "description": "Studio vue-tsc --noEmit",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {
+        "staticTarget": "typecheck"
+      }
+    },
+    {
+      "suiteId": "suite.engineering.build",
+      "version": "1",
+      "title": "Production build",
+      "purpose": "运行生产 build；验证正式 build 不含 devtools 执行入口。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "COMMAND",
+      "runnerId": "command-static",
+      "supportedModes": [
+        "STATIC"
+      ],
+      "selectors": [],
+      "prerequisites": [
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "命令退出码与原始日志",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "step-1",
+          "description": "TypeScript build references",
+          "asserted": true
+        },
+        {
+          "stepId": "step-2",
+          "description": "Studio Vite build",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {
+        "staticTarget": "build"
+      }
+    },
+    {
+      "suiteId": "suite.engineering.pi-compatibility",
+      "version": "1",
+      "title": "Pi compatibility check",
+      "purpose": "验证已安装 Pi 包身份与最小 check-only 兼容门禁。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "COMMAND",
+      "runnerId": "command-static",
+      "supportedModes": [
+        "STATIC"
+      ],
+      "selectors": [],
+      "prerequisites": [
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "命令退出码与原始日志",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "step-1",
+          "description": "verify-pi-compatibility --check-only",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {
+        "staticTarget": "pi-compatibility"
+      }
+    },
+    {
+      "suiteId": "suite.engineering.wave04-specs",
+      "version": "1",
+      "title": "Wave 4 spec mirror",
+      "purpose": "验证 specs/wave04 与 docs/specs 的字节镜像。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "COMMAND",
+      "runnerId": "command-static",
+      "supportedModes": [
+        "STATIC"
+      ],
+      "selectors": [],
+      "prerequisites": [
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "命令退出码与原始日志",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "step-1",
+          "description": "verify-wave04-spec-sync",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {
+        "staticTarget": "wave04-specs"
+      }
+    },
+    {
+      "suiteId": "suite.engineering.wave05-manifest",
+      "version": "1",
+      "title": "Wave 5 frozen manifest",
+      "purpose": "验证 Wave 5 冻结 manifest 身份。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "COMMAND",
+      "runnerId": "command-static",
+      "supportedModes": [
+        "STATIC"
+      ],
+      "selectors": [],
+      "prerequisites": [
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "命令退出码与原始日志",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "step-1",
+          "description": "verify-wave05-frozen-manifest",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {
+        "staticTarget": "wave05-manifest"
+      }
+    },
+    {
+      "suiteId": "suite.engineering.cleanliness",
+      "version": "1",
+      "title": "Product cleanliness",
+      "purpose": "验证产品清洁度边界；不替代业务行为测试。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "COMMAND",
+      "runnerId": "command-static",
+      "supportedModes": [
+        "STATIC"
+      ],
+      "selectors": [],
+      "prerequisites": [
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "命令退出码与原始日志",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "step-1",
+          "description": "verify-product-cleanliness",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {
+        "staticTarget": "cleanliness"
+      }
+    },
+    {
+      "suiteId": "suite.engineering.desktop-dev",
+      "version": "1",
+      "title": "Desktop dev flow",
+      "purpose": "启动桌面 dev 流程并记录依赖/构建前提；不替换正式安装数据。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": "F06",
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "DESKTOP",
+      "runnerId": "command-desktop",
+      "supportedModes": [
+        "DESKTOP"
+      ],
+      "selectors": [],
+      "prerequisites": [
+        {
+          "kind": "DESKTOP",
+          "description": "需要同机桌面环境与构建完成",
+          "required": true
+        },
+        {
+          "kind": "DATA_DIR",
+          "description": "需要固定书 acceptance-evidence 数据副本",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "命令退出码与原始日志",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "step-1",
+          "description": "test-desktop-dev",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {
+        "desktopTarget": "dev"
+      }
+    },
+    {
+      "suiteId": "suite.engineering.desktop-acceptance",
+      "version": "1",
+      "title": "Desktop acceptance",
+      "purpose": "记录桌面验收运行；需要同机桌面能力。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": "F06",
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "DESKTOP",
+      "runnerId": "command-desktop",
+      "supportedModes": [
+        "DESKTOP"
+      ],
+      "selectors": [],
+      "prerequisites": [
+        {
+          "kind": "DESKTOP",
+          "description": "需要同机桌面环境与构建完成",
+          "required": true
+        },
+        {
+          "kind": "DATA_DIR",
+          "description": "需要固定书 acceptance-evidence 数据副本",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "命令退出码与原始日志",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "step-1",
+          "description": "record-acceptance-run --case desktop_dev_fixed_book",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {
+        "desktopTarget": "acceptance"
+      }
+    },
+    {
+      "suiteId": "suite.semantic.evaluate",
+      "version": "1",
+      "title": "Semantic model evaluation",
+      "purpose": "调用已配置模型执行小样本评测；预算与现场保留由计划显式声明。",
+      "moduleIds": [
+        "semantic"
+      ],
+      "flowId": "F03",
+      "leafRefs": [
+        "K01",
+        "W1-L02"
+      ],
+      "runner": "SEMANTIC",
+      "runnerId": "semantic",
+      "supportedModes": [
+        "MODEL_EVALUATION"
+      ],
+      "selectors": [],
+      "prerequisites": [
+        {
+          "kind": "MODEL_PROFILE",
+          "description": "需要已配置且启用的模型 profile",
+          "required": true
+        },
+        {
+          "kind": "CREDENTIAL",
+          "description": "需要受控凭据来源",
+          "required": true
+        },
+        {
+          "kind": "DATASET",
+          "description": "需要明确 dataset identity",
+          "required": true
+        },
+        {
+          "kind": "DATA_DIR",
+          "description": "需要含 settings/credentials 的只读模型配置源",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "命令退出码与原始日志",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "step-1",
+          "description": "校验 profile/dataset/budget",
+          "asserted": true
+        },
+        {
+          "stepId": "step-2",
+          "description": "逐例调用并保存请求/响应",
+          "asserted": true
+        },
+        {
+          "stepId": "step-3",
+          "description": "按原 scorer 计算 strict/supported 指标",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {
+        "semanticTarget": "evaluate"
+      }
+    },
+    {
+      "suiteId": "suite.knowledge.continuity-probe",
+      "version": "1",
+      "title": "Knowledge continuity replay",
+      "purpose": "回放 gold 模拟作者的知识连续性；不再次调用模型。",
+      "moduleIds": [
+        "knowledge-context"
+      ],
+      "flowId": "F04",
+      "leafRefs": [
+        "W2-L03",
+        "W2-L04",
+        "K01"
+      ],
+      "runner": "REPLAY",
+      "runnerId": "replay",
+      "supportedModes": [
+        "COMPONENT_REPLAY"
+      ],
+      "selectors": [],
+      "prerequisites": [
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        },
+        {
+          "kind": "DATASET",
+          "description": "需要明确 dataset identity",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "命令退出码与原始日志",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "step-1",
+          "description": "逐章 author decision",
+          "asserted": true
+        },
+        {
+          "stepId": "step-2",
+          "description": "签名/历史/重建",
+          "asserted": true
+        },
+        {
+          "stepId": "step-3",
+          "description": "冷进程读取",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {
+        "replayTarget": "continuity"
+      }
+    },
+    {
+      "suiteId": "suite.knowledge.cold-reader",
+      "version": "1",
+      "title": "Knowledge cold reader",
+      "purpose": "验证冷进程独立读取；gold 模拟作者必须可见。",
+      "moduleIds": [
+        "knowledge-context"
+      ],
+      "flowId": "F04",
+      "leafRefs": [
+        "W2-L03",
+        "W2-L04",
+        "K01"
+      ],
+      "runner": "REPLAY",
+      "runnerId": "replay",
+      "supportedModes": [
+        "COMPONENT_REPLAY"
+      ],
+      "selectors": [],
+      "prerequisites": [
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        },
+        {
+          "kind": "DATASET",
+          "description": "需要明确 dataset identity",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "命令退出码与原始日志",
+          "required": true
+        },
+        {
+          "kind": "LOG",
+          "description": "stdout/stderr",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "step-1",
+          "description": "独立进程读取",
+          "asserted": true
+        },
+        {
+          "stepId": "step-2",
+          "description": "Writer prompt 边界",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {
+        "replayTarget": "cold-reader"
+      }
+    },
+    {
+      "suiteId": "suite.engineering-compat.dev-testing-unit",
+      "version": "1",
+      "title": "Dev Test Host unit suite",
+      "purpose": "验证 registry、importers、verdict、process ownership、artifact containment、plan validation。",
+      "moduleIds": [
+        "engineering-compat"
+      ],
+      "flowId": null,
+      "leafRefs": [
+        "Engineering Baseline v0.3",
+        "W3-L03"
+      ],
+      "runner": "VITEST",
+      "runnerId": "vitest-root",
+      "supportedModes": [
+        "FIXTURE"
+      ],
+      "selectors": [
+        {
+          "kind": "FILE",
+          "value": "tests/dev-testing/acceptance.test.ts"
+        },
+        {
+          "kind": "FILE",
+          "value": "tests/dev-testing/artifacts.test.ts"
+        },
+        {
+          "kind": "FILE",
+          "value": "tests/dev-testing/plans.test.ts"
+        },
+        {
+          "kind": "FILE",
+          "value": "tests/dev-testing/process.test.ts"
+        },
+        {
+          "kind": "FILE",
+          "value": "tests/dev-testing/readers.test.ts"
+        },
+        {
+          "kind": "FILE",
+          "value": "tests/dev-testing/registry.test.ts"
+        },
+        {
+          "kind": "FILE",
+          "value": "tests/dev-testing/store.test.ts"
+        }
+      ],
+      "prerequisites": [
+        {
+          "kind": "EXECUTABLE",
+          "description": "需要仓库依赖已安装",
+          "required": true
+        }
+      ],
+      "parameterSchema": {
+        "fields": []
+      },
+      "expectedEvidence": [
+        {
+          "kind": "RESULT_JSON",
+          "description": "Vitest JSON report",
+          "required": true
+        },
+        {
+          "kind": "ASSERTION",
+          "description": "逐条断言",
+          "required": true
+        }
+      ],
+      "coverageSteps": [
+        {
+          "stepId": "execute",
+          "description": "运行 Dev Test Host 单元测试",
+          "asserted": true
+        },
+        {
+          "stepId": "contract",
+          "description": "核对 artifact containment、幂等与重启恢复语义",
+          "asserted": true
+        }
+      ],
+      "command": null,
+      "adapterOptions": {}
+    }
+  ],
+  "presets": [
+    {
+      "presetId": "preset.fixture-core",
+      "title": "全部 fixture 可执行项",
+      "description": "展开所有 FIXTURE 套件；不包含真实模型、manual 或 desktop。",
+      "suiteIds": [
+        "suite.pi-runtime.studio-src-services-pi-workbench-client",
+        "suite.source-workspace.studio-src-stores-working-context-version",
+        "suite.source-workspace.studio-tests-nos-proposal-diff",
+        "suite.full-flow.golden-e2e-suite",
+        "suite.engineering-compat.m04-spec-conformance-audit",
+        "suite.source-workspace.runtime-authoring-flow",
+        "suite.source-workspace.runtime-bridge-contract",
+        "suite.compiler-semantic.runtime-chapter-audit-entry-parity",
+        "suite.compiler-semantic.runtime-chapter-audit-full",
+        "suite.compiler-semantic.runtime-chapter-audit",
+        "suite.design-plan.runtime-draft-replan-service",
+        "suite.design-plan.runtime-drift-replan",
+        "suite.canon-review.runtime-knowledge-authority-closure",
+        "suite.pi-runtime.runtime-natural-language-skill-attachment",
+        "suite.pi-runtime.runtime-pi-provider-compatibility",
+        "suite.compiler-semantic.runtime-predicate-canonicalization",
+        "suite.pi-runtime.runtime-prompt-registry",
+        "suite.canon-review.runtime-retcon-restoration",
+        "suite.canon-review.runtime-review-recovery",
+        "suite.studio-runtime.runtime-runtime-startup",
+        "suite.compiler-semantic.runtime-semantic-canon-boundary",
+        "suite.compiler-semantic.runtime-semantic-quality-scoring",
+        "suite.compiler-semantic.runtime-semantic-recipes",
+        "suite.studio-runtime.runtime-session-origin",
+        "suite.source-workspace.w1-l01-source-identity",
+        "suite.compiler-semantic.w1-l02-compile-validation",
+        "suite.compiler-semantic.w1-l02-finding-resolution-adversarial",
+        "suite.compiler-semantic.w1-l02-identity-resolution-adversarial",
+        "suite.canon-review.w1-l03-canon-state",
+        "suite.canon-review.w1-l04-retcon-effective-history",
+        "suite.canon-review.w1-l04-retcon-impact",
+        "suite.full-flow.w1-m04-end-to-end",
+        "suite.knowledge-context.w2-e2e-retcon-context-refresh",
+        "suite.full-flow.w2-e2e-wave2-end-to-end",
+        "suite.design-plan.w2-l01-design-gate-adversarial",
+        "suite.design-plan.w2-l01-workspace-design",
+        "suite.design-plan.w2-l02-plan-gate-adversarial",
+        "suite.design-plan.w2-l02-plan-realization",
+        "suite.knowledge-context.w2-l03-knowledge-history-rebuild",
+        "suite.knowledge-context.w2-l03-temporal-knowledge",
+        "suite.knowledge-context.w2-l04-context-compiler",
+        "suite.pi-runtime.w3-l01-final-authority-adversarial",
+        "suite.pi-runtime.w3-l01-openai-model-provider-protocol",
+        "suite.pi-runtime.w3-l01-pi-agent-adapter",
+        "suite.pi-runtime.w3-l02-durable-operations",
+        "suite.pi-runtime.w3-l02-effect-crash-recovery",
+        "suite.pi-runtime.w3-l02-final-durability-adversarial",
+        "suite.pi-runtime.w3-l02-pi-operation-integration",
+        "suite.studio-runtime.w3-l03-studio-shell-views",
+        "suite.canon-review.w3-l04-author-review-collaboration",
+        "suite.canon-review.w3-l04-final-review-authority-adversarial",
+        "suite.studio-runtime.w4-l01-http-transport-fetch-binding",
+        "suite.studio-runtime.w4-l01-owned-studio-boundary",
+        "suite.studio-runtime.w4-l02-model-settings-health",
+        "suite.studio-runtime.w4-l02-studio-narrative-ai-boundary",
+        "suite.design-plan.w4-l03-agent-console-lifecycle",
+        "suite.design-plan.w4-l03-design-studio-boundary",
+        "suite.design-plan.w4-l03-domain-proposal-flow",
+        "suite.design-plan.w4-l03-native-workspace-boundary",
+        "suite.design-plan.w4-l03-plan-studio-boundary",
+        "suite.studio-runtime.w4-l04-architecture-boundary",
+        "suite.source-workspace.w4-l04-offline-draft-reconciliation",
+        "suite.pi-runtime.w5-l01-pi-resource-diagnostics",
+        "suite.pi-runtime.w5-l01-pi-session-harness",
+        "suite.pi-runtime.w5-l01-pi-task-cancellation",
+        "suite.source-workspace.w5-l02-working-context-artifact-bridge",
+        "suite.source-workspace.w5-l02-working-copy-changes",
+        "suite.pi-runtime.w5-l03-unified-workbench-pi-dock",
+        "suite.source-workspace.w5-l04-structured-proposal-narrative-boundary",
+        "suite.search-graph.w5-l05-narrative-retrieval-index",
+        "suite.search-graph.w5-l06-derived-narrative-graph",
+        "suite.search-graph.w5-l06-derived-projection-atomicity",
+        "suite.search-graph.w5-l07-narrative-explore-pipeline",
+        "suite.search-graph.w5-l08-narrative-explorer-views",
+        "suite.full-flow.w5-l09-product-e2e-author-journey",
+        "suite.engineering-compat.dev-testing-unit"
+      ],
+      "mode": "FIXTURE",
+      "excludesRealModel": true
+    },
+    {
+      "presetId": "preset.browser-fixture",
+      "title": "浏览器 fixture",
+      "description": "展开 BROWSER_FIXTURE；需要隔离数据与端口。",
+      "suiteIds": [
+        "suite.full-flow.fixed-book-layout",
+        "suite.full-flow.fixed-book-plan-fixture",
+        "suite.full-flow.fixed-book-recovery",
+        "suite.knowledge-context.knowledge-author-decisions",
+        "suite.full-flow.optimization-audit",
+        "suite.source-workspace.pi-left-workspace"
+      ],
+      "mode": "BROWSER_FIXTURE",
+      "excludesRealModel": true
+    },
+    {
+      "presetId": "preset.model-small",
+      "title": "小样本模型评测",
+      "description": "仅 MODEL_EVALUATION；调用真实模型前必须显式确认预算。",
+      "suiteIds": [
+        "suite.semantic.runtime-model-acceptance",
+        "suite.compiler-semantic.runtime-semantic-benchmark",
+        "suite.semantic.evaluate"
+      ],
+      "mode": "MODEL_EVALUATION",
+      "excludesRealModel": false
+    },
+    {
+      "presetId": "preset.static",
+      "title": "工程静态门禁",
+      "description": "展开 STATIC；不证明业务行为。",
+      "suiteIds": [
+        "suite.engineering-compat.w2-spec-conformance-audit",
+        "suite.engineering-compat.w3-spec-conformance-audit",
+        "suite.engineering.typecheck",
+        "suite.engineering.build",
+        "suite.engineering.pi-compatibility",
+        "suite.engineering.wave04-specs",
+        "suite.engineering.wave05-manifest",
+        "suite.engineering.cleanliness"
+      ],
+      "mode": "STATIC",
+      "excludesRealModel": true
+    },
+    {
+      "presetId": "preset.all",
+      "title": "完整目录（含真实模型/人工/桌面）",
+      "description": "展开全部套件与排除项；真实模型、manual、desktop 必须分别确认前提，不会被 fixture 预设偷偷运行。",
+      "suiteIds": [
+        "suite.pi-runtime.studio-src-services-pi-workbench-client",
+        "suite.source-workspace.studio-src-stores-working-context-version",
+        "suite.source-workspace.studio-tests-nos-proposal-diff",
+        "suite.full-flow.fixed-book-layout",
+        "suite.full-flow.fixed-book-plan-fixture",
+        "suite.full-flow.fixed-book-real-gaps",
+        "suite.full-flow.fixed-book-recovery",
+        "suite.knowledge-context.knowledge-author-decisions",
+        "suite.full-flow.manual-bookshelf-new-project-isolated",
+        "suite.full-flow.optimization-audit",
+        "suite.source-workspace.pi-left-workspace",
+        "suite.full-flow.golden-e2e-suite",
+        "suite.engineering-compat.m04-spec-conformance-audit",
+        "suite.source-workspace.runtime-authoring-flow",
+        "suite.source-workspace.runtime-bridge-contract",
+        "suite.compiler-semantic.runtime-chapter-audit-entry-parity",
+        "suite.compiler-semantic.runtime-chapter-audit-full",
+        "suite.compiler-semantic.runtime-chapter-audit",
+        "suite.design-plan.runtime-draft-replan-service",
+        "suite.design-plan.runtime-drift-replan",
+        "suite.canon-review.runtime-knowledge-authority-closure",
+        "suite.semantic.runtime-model-acceptance",
+        "suite.pi-runtime.runtime-natural-language-skill-attachment",
+        "suite.pi-runtime.runtime-pi-provider-compatibility",
+        "suite.compiler-semantic.runtime-predicate-canonicalization",
+        "suite.pi-runtime.runtime-prompt-registry",
+        "suite.canon-review.runtime-retcon-restoration",
+        "suite.canon-review.runtime-review-recovery",
+        "suite.studio-runtime.runtime-runtime-startup",
+        "suite.compiler-semantic.runtime-semantic-benchmark",
+        "suite.compiler-semantic.runtime-semantic-canon-boundary",
+        "suite.compiler-semantic.runtime-semantic-quality-scoring",
+        "suite.compiler-semantic.runtime-semantic-recipes",
+        "suite.studio-runtime.runtime-session-origin",
+        "suite.source-workspace.w1-l01-source-identity",
+        "suite.compiler-semantic.w1-l02-compile-validation",
+        "suite.compiler-semantic.w1-l02-finding-resolution-adversarial",
+        "suite.compiler-semantic.w1-l02-identity-resolution-adversarial",
+        "suite.canon-review.w1-l03-canon-state",
+        "suite.canon-review.w1-l04-retcon-effective-history",
+        "suite.canon-review.w1-l04-retcon-impact",
+        "suite.full-flow.w1-m04-end-to-end",
+        "suite.knowledge-context.w2-e2e-retcon-context-refresh",
+        "suite.full-flow.w2-e2e-wave2-end-to-end",
+        "suite.design-plan.w2-l01-design-gate-adversarial",
+        "suite.design-plan.w2-l01-workspace-design",
+        "suite.design-plan.w2-l02-plan-gate-adversarial",
+        "suite.design-plan.w2-l02-plan-realization",
+        "suite.knowledge-context.w2-l03-knowledge-history-rebuild",
+        "suite.knowledge-context.w2-l03-temporal-knowledge",
+        "suite.knowledge-context.w2-l04-context-compiler",
+        "suite.engineering-compat.w2-spec-conformance-audit",
+        "suite.pi-runtime.w3-l01-final-authority-adversarial",
+        "suite.pi-runtime.w3-l01-openai-model-provider-protocol",
+        "suite.pi-runtime.w3-l01-pi-agent-adapter",
+        "suite.pi-runtime.w3-l02-durable-operations",
+        "suite.pi-runtime.w3-l02-effect-crash-recovery",
+        "suite.pi-runtime.w3-l02-final-durability-adversarial",
+        "suite.pi-runtime.w3-l02-pi-operation-integration",
+        "suite.studio-runtime.w3-l03-studio-shell-views",
+        "suite.canon-review.w3-l04-author-review-collaboration",
+        "suite.canon-review.w3-l04-final-review-authority-adversarial",
+        "suite.engineering-compat.w3-spec-conformance-audit",
+        "suite.studio-runtime.w4-l01-http-transport-fetch-binding",
+        "suite.studio-runtime.w4-l01-owned-studio-boundary",
+        "suite.studio-runtime.w4-l02-model-settings-health",
+        "suite.studio-runtime.w4-l02-studio-narrative-ai-boundary",
+        "suite.design-plan.w4-l03-agent-console-lifecycle",
+        "suite.design-plan.w4-l03-design-studio-boundary",
+        "suite.design-plan.w4-l03-domain-proposal-flow",
+        "suite.design-plan.w4-l03-native-workspace-boundary",
+        "suite.design-plan.w4-l03-plan-studio-boundary",
+        "suite.studio-runtime.w4-l04-architecture-boundary",
+        "suite.source-workspace.w4-l04-offline-draft-reconciliation",
+        "suite.pi-runtime.w5-l01-pi-resource-diagnostics",
+        "suite.pi-runtime.w5-l01-pi-session-harness",
+        "suite.pi-runtime.w5-l01-pi-task-cancellation",
+        "suite.source-workspace.w5-l02-working-context-artifact-bridge",
+        "suite.source-workspace.w5-l02-working-copy-changes",
+        "suite.pi-runtime.w5-l03-unified-workbench-pi-dock",
+        "suite.source-workspace.w5-l04-structured-proposal-narrative-boundary",
+        "suite.search-graph.w5-l05-narrative-retrieval-index",
+        "suite.search-graph.w5-l06-derived-narrative-graph",
+        "suite.search-graph.w5-l06-derived-projection-atomicity",
+        "suite.search-graph.w5-l07-narrative-explore-pipeline",
+        "suite.search-graph.w5-l08-narrative-explorer-views",
+        "suite.full-flow.w5-l09-product-e2e-author-journey",
+        "suite.engineering.typecheck",
+        "suite.engineering.build",
+        "suite.engineering.pi-compatibility",
+        "suite.engineering.wave04-specs",
+        "suite.engineering.wave05-manifest",
+        "suite.engineering.cleanliness",
+        "suite.engineering.desktop-dev",
+        "suite.engineering.desktop-acceptance",
+        "suite.semantic.evaluate",
+        "suite.knowledge.continuity-probe",
+        "suite.knowledge.cold-reader",
+        "suite.engineering-compat.dev-testing-unit"
+      ],
+      "mode": "FIXTURE",
+      "excludesRealModel": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "references": [
+    { "path": "../../packages/contracts" },
+    { "path": "../../packages/storage-sqlite" },
+    { "path": "../../packages/kernel" },
+    { "path": "../../packages/agent-adapter" }
+  ],
+  "include": ["src/**/*.ts"]
+}

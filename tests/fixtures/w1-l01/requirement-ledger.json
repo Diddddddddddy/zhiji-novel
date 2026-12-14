@@ -1,0 +1,23 @@
+{
+  "leaf": "W1-L01@0.1",
+  "requirements": {
+    "W1L01-REQ-001": { "state": "covered", "implementation": "packages/contracts/src/index.ts; packages/storage-sqlite/src/store.ts", "test": "source-identity.test.ts:A" },
+    "W1L01-REQ-002": { "state": "covered", "implementation": "source_revisions plus accepted_source_heads and restoreAndAcceptSourceRevision", "test": "source-identity.test.ts:A/B" },
+    "W1L01-REQ-003": { "state": "covered", "implementation": "BEGIN IMMEDIATE transaction wrapper and idempotency_keys", "test": "source-identity.test.ts:A/G" },
+    "W1L01-REQ-004": { "state": "covered", "implementation": "evidence_anchors with hash and immutable range validation", "test": "source-identity.test.ts:D" },
+    "W1L01-REQ-005": { "state": "covered", "implementation": "entities and append-only identity/lineage events", "test": "source-identity.test.ts:C/F" },
+    "W1L01-REQ-006": { "state": "covered", "implementation": "entity_aliases and entity_secret_identities are separate tables", "test": "source-identity.test.ts:C/E" },
+    "W1L01-REQ-007": { "state": "covered", "implementation": "mentions and mention_binding_events", "test": "source-identity.test.ts:D" },
+    "W1L01-REQ-008": { "state": "covered", "implementation": "entity_lineage_events for merge/split/supersede/invalidate", "test": "source-identity.test.ts:F" },
+    "W1L01-REQ-009": { "state": "covered", "implementation": "requireUser gate plus createProposal", "test": "source-identity.test.ts:G" },
+    "W1L01-REQ-010": { "state": "covered", "implementation": "NarrativeStore contracts and NarrativeKernel facade", "test": "source-identity.test.ts:A-G" },
+    "W1L01-REQ-011": { "state": "covered", "implementation": "versioned migrations with history table", "test": "source-identity.test.ts:migrations" },
+    "W1L01-REQ-012": { "state": "covered", "implementation": "real node:sqlite integration fixtures", "test": "pnpm test:w1-l01" }
+  },
+  "verification": {
+    "typecheck": "FIX-W1-L01-REMEDIATION-20260906 fresh run: pnpm typecheck passed (exit 0)",
+    "build": "FIX-W1-L01-REMEDIATION-20260906 fresh run: pnpm build passed (exit 0)",
+    "authoritative": "FIX-W1-L01-REMEDIATION-20260906 fresh run: pnpm test:w1-l01 passed (6/6; exit 0), including D/F/G source, lineage, and crash-recovery assertions",
+    "runtimeSmoke": "FIX-W1-L01-REMEDIATION-20260906 fresh run: node --experimental-strip-types against built SQLite store passed (exit 0)"
+  }
+}

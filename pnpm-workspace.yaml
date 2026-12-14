@@ -1,0 +1,15 @@
+storeDir: .pnpm-build-store
+packages:
+  - packages/*
+  - apps/*
+allowBuilds:
+  '@google/genai': false
+  '@parcel/watcher': false
+  es5-ext: false
+  esbuild: true
+  protobufjs: false
+  simple-git-hooks: false
+  vue-demi: false
+nodeLinker: hoisted
+packageImportMethod: copy
+verifyDepsBeforeRun: false

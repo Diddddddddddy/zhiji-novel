@@ -1,0 +1,252 @@
+/* Narrative OS (织机) — Semantic Design Tokens
+ * Direction: Calm Literary Authoring IDE (SPEC-W5-L03)
+ * 4px Grid · 1px Hairline Dividers · 4-Tier Surface Hierarchy
+ * Sans UI · Editorial Serif Manuscript · Technical Monospace Metadata/Pi
+ */
+
+:root {
+  /* 4px Spacing Scale */
+  --nos-space-0: 0px;
+  --nos-space-1: 4px;
+  --nos-space-2: 8px;
+  --nos-space-3: 12px;
+  --nos-space-4: 16px;
+  --nos-space-5: 20px;
+  --nos-space-6: 24px;
+  --nos-space-8: 32px;
+  --nos-space-10: 40px;
+  --nos-space-12: 48px;
+
+  /* Typography */
+  --nos-font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --nos-font-manuscript: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+  --nos-font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii */
+  --nos-radius-xs: 4px;
+  --nos-radius-sm: 6px;
+  --nos-radius-md: 8px;
+  --nos-radius-lg: 12px;
+  --nos-radius-xl: 16px;
+  --nos-radius-pill: 999px;
+
+  /* Motion */
+  --nos-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nos-duration-fast: 120ms;
+  --nos-duration: 160ms;
+  --nos-duration-slow: 240ms;
+
+  /* Elevation */
+  --nos-shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --nos-shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.03);
+  --nos-shadow-md: 0 4px 12px rgba(28, 25, 23, 0.08), 0 1px 3px rgba(28, 25, 23, 0.04);
+  --nos-shadow-lg: 0 12px 32px rgba(28, 25, 23, 0.14), 0 2px 6px rgba(28, 25, 23, 0.06);
+
+  /* Default Tokens (织机 · 安静文学工作台 fallback) */
+  --nos-surface-0: #FAF8F4;
+  --nos-surface-1: #FFFFFF;
+  --nos-surface-2: #F4F0E8;
+  --nos-surface-3: #ECE6DC;
+  --nos-surface-overlay: #FFFFFF;
+
+  --nos-border: #E6E0D6;
+  --nos-border-subtle: #EFEAE1;
+  --nos-border-strong: #D4CCC0;
+
+  --nos-text-primary: #1C1917;
+  --nos-text-secondary: #57534E;
+  --nos-text-muted: #78716C;
+
+  --nos-accent: #0F766E;
+  --nos-accent-hover: #0B5E58;
+  --nos-accent-bg: #EBF5F3;
+  --nos-accent-border: #B8DFD8;
+  --nos-on-accent: #FFFFFF;
+
+  --nos-success: #059669;
+  --nos-success-bg: #ECFDF5;
+  --nos-success-border: #A7F3D0;
+  --nos-warning: #B45309;
+  --nos-warning-bg: #FEF7E6;
+  --nos-warning-border: #F5D08A;
+  --nos-danger: #DC2626;
+  --nos-danger-bg: #FEF2F2;
+  --nos-danger-border: #FECACA;
+  --nos-info: #475569;
+  --nos-info-bg: #F1F5F9;
+  --nos-info-border: #CBD5E1;
+
+  /* Narrative Domain Namespaces (Light / Warm Paper calibrated) */
+  --nos-ns-workspace: #57534E;
+  --nos-ns-workspace-bg: #F3EFE8;
+  --nos-ns-workspace-border: #DDD6CA;
+
+  --nos-ns-design: #0F766E;
+  --nos-ns-design-bg: #EAF5F3;
+  --nos-ns-design-border: #B2DDD5;
+
+  --nos-ns-plan: #2563EB;
+  --nos-ns-plan-bg: #EEF4FF;
+  --nos-ns-plan-border: #BFD4FE;
+
+  --nos-ns-source: #44403C;
+  --nos-ns-source-bg: #F5F2EC;
+  --nos-ns-source-border: #D9D2C6;
+
+  --nos-ns-canon: #1E40AF;
+  --nos-ns-canon-bg: #E8EEFD;
+  --nos-ns-canon-border: #A5BFFA;
+
+  --nos-ns-evidence: #0369A1;
+  --nos-ns-evidence-bg: #EBF5FB;
+  --nos-ns-evidence-border: #B5DDF4;
+
+  --nos-ns-knowledge: #6D28D9;
+  --nos-ns-knowledge-bg: #F3EFFD;
+  --nos-ns-knowledge-border: #D4C4FA;
+
+  --nos-ns-soft: #78716C;
+  --nos-ns-soft-bg: #F7F4EF;
+  --nos-ns-soft-border: #E5DFD5;
+}
+
+/* ============================================
+ * 1. 织机 · 安静文学工作台 (Warm Paper Literary IDE)
+ * ============================================ */
+.theme-zhiji {
+  --nos-surface-0: #FAF8F4;
+  --nos-surface-1: #FFFFFF;
+  --nos-surface-2: #F4F0E8;
+  --nos-surface-3: #EAE4D9;
+  --nos-surface-overlay: #FFFFFF;
+
+  --nos-border: #E6E0D6;
+  --nos-border-subtle: #EFEAE1;
+  --nos-border-strong: #D2C9BC;
+
+  --nos-text-primary: #1C1917;
+  --nos-text-secondary: #57534E;
+  --nos-text-muted: #78716C;
+
+  --nos-accent: #0F766E;
+  --nos-accent-hover: #0B5E58;
+  --nos-accent-bg: #EBF5F3;
+  --nos-accent-border: #B2DDD5;
+  --nos-on-accent: #FFFFFF;
+
+  --nos-shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.04);
+  --nos-shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06), 0 1px 2px rgba(28, 25, 23, 0.03);
+  --nos-shadow-md: 0 4px 12px rgba(28, 25, 23, 0.08), 0 1px 3px rgba(28, 25, 23, 0.04);
+  --nos-shadow-lg: 0 12px 32px rgba(28, 25, 23, 0.14);
+}
+
+/* ============================================
+ * 2. 蓝白叙事工作站 (Crisp Daylight Narrative IDE)
+ * ============================================ */
+.theme-new {
+  --nos-surface-0: #F5F7FA;
+  --nos-surface-1: #FFFFFF;
+  --nos-surface-2: #F1F5F9;
+  --nos-surface-3: #E6ECF4;
+  --nos-surface-overlay: #FFFFFF;
+
+  --nos-border: #E2E8F0;
+  --nos-border-subtle: #EDF2F7;
+  --nos-border-strong: #CBD5E1;
+
+  --nos-text-primary: #172033;
+  --nos-text-secondary: #4E5B70;
+  --nos-text-muted: #76849B;
+
+  --nos-accent: #2563EB;
+  --nos-accent-hover: #1D4ED8;
+  --nos-accent-bg: #EFF6FF;
+  --nos-accent-border: #BFDBFE;
+  --nos-on-accent: #FFFFFF;
+
+  --nos-ns-design: #2563EB;
+  --nos-ns-design-bg: #EFF6FF;
+  --nos-ns-design-border: #BFDBFE;
+
+  --nos-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --nos-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --nos-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --nos-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+/* ============================================
+ * 3. 织机 · 夜墨深灰 (Obsidian Velvet Dark IDE)
+ * ============================================ */
+.theme-dark,
+html[data-theme="dark"] {
+  --nos-surface-0: #121418;
+  --nos-surface-1: #181B21;
+  --nos-surface-2: #1F232B;
+  --nos-surface-3: #282D37;
+  --nos-surface-overlay: #222630;
+
+  --nos-border: #2C323E;
+  --nos-border-subtle: #232832;
+  --nos-border-strong: #3E4656;
+
+  --nos-text-primary: #F5F5F4;
+  --nos-text-secondary: #A8A9B2;
+  --nos-text-muted: #7A7F8D;
+
+  --nos-accent: #14B8A6;
+  --nos-accent-hover: #2DD4BF;
+  --nos-accent-bg: rgba(20, 184, 166, 0.14);
+  --nos-accent-border: rgba(20, 184, 166, 0.34);
+  --nos-on-accent: #072622;
+
+  --nos-success: #34D399;
+  --nos-success-bg: rgba(16, 185, 129, 0.14);
+  --nos-success-border: rgba(52, 211, 153, 0.32);
+  --nos-warning: #FBBF24;
+  --nos-warning-bg: rgba(245, 158, 11, 0.14);
+  --nos-warning-border: rgba(251, 191, 36, 0.32);
+  --nos-danger: #F87171;
+  --nos-danger-bg: rgba(239, 68, 68, 0.15);
+  --nos-danger-border: rgba(248, 113, 113, 0.34);
+  --nos-info: #94A3B8;
+  --nos-info-bg: rgba(148, 163, 184, 0.14);
+  --nos-info-border: rgba(148, 163, 184, 0.28);
+
+  /* Dark-tuned Narrative Domain Namespaces (Zero bright-white badges!) */
+  --nos-ns-workspace: #A8A9B2;
+  --nos-ns-workspace-bg: rgba(148, 163, 184, 0.12);
+  --nos-ns-workspace-border: rgba(148, 163, 184, 0.24);
+
+  --nos-ns-design: #2DD4BF;
+  --nos-ns-design-bg: rgba(20, 184, 166, 0.14);
+  --nos-ns-design-border: rgba(45, 212, 191, 0.30);
+
+  --nos-ns-plan: #60A5FA;
+  --nos-ns-plan-bg: rgba(59, 130, 246, 0.15);
+  --nos-ns-plan-border: rgba(96, 165, 250, 0.32);
+
+  --nos-ns-source: #CBD5E1;
+  --nos-ns-source-bg: rgba(203, 213, 225, 0.10);
+  --nos-ns-source-border: rgba(203, 213, 225, 0.22);
+
+  --nos-ns-canon: #93C5FD;
+  --nos-ns-canon-bg: rgba(37, 99, 235, 0.22);
+  --nos-ns-canon-border: rgba(147, 197, 253, 0.34);
+
+  --nos-ns-evidence: #38BDF8;
+  --nos-ns-evidence-bg: rgba(14, 165, 233, 0.14);
+  --nos-ns-evidence-border: rgba(56, 189, 248, 0.30);
+
+  --nos-ns-knowledge: #C4B5FD;
+  --nos-ns-knowledge-bg: rgba(139, 92, 246, 0.16);
+  --nos-ns-knowledge-border: rgba(196, 181, 253, 0.32);
+
+  --nos-ns-soft: #94A3B8;
+  --nos-ns-soft-bg: rgba(148, 163, 184, 0.10);
+  --nos-ns-soft-border: rgba(148, 163, 184, 0.20);
+
+  --nos-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --nos-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.30);
+  --nos-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.42);
+  --nos-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.58);
+}

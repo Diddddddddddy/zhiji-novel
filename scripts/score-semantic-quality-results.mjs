@@ -1,0 +1,28 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { scoreCase, aggregateScores, SEMANTIC_QUALITY_SCORER_VERSION } from "../tests/helpers/semantic-quality-scorer.ts";
+const [dataset, runDir] = process.argv.slice(2);
+if (!dataset || !runDir) throw new Error("usage: node scripts/score-semantic-quality-results.mjs <dataset> <completed-run-dir>");
+const tests = readFileSync(resolve(dataset), "utf8").trim().split(/\r?\n/).map((line) => JSON.parse(line));
+const path = resolve(runDir), metrics = JSON.parse(readFileSync(join(path, "metrics.json"), "utf8"));
+const rows = tests.slice(0, metrics.budget.maxCases).map((test) => {
+  const file = join(path, `${test.caseId}.json`), raw = JSON.parse(readFileSync(file, "utf8"));
+  const interpretation = raw.report?.interpretation ?? { entities: [], claims: [], events: [], knowledgeChanges: [], coverage: "PARTIAL" };
+  const scored = scoreCase(test, interpretation, raw.entityBindings);
+  writeFileSync(file, JSON.stringify({ ...raw, scored }, null, 2));
+  return scored;
+});
+metrics.scorerVersion = SEMANTIC_QUALITY_SCORER_VERSION;
+metrics.rescoredAt = new Date().toISOString();
+metrics.overall = aggregateScores(rows);
+metrics.byTag = Object.fromEntries([...new Set(rows.flatMap((row) => row.tags))].map((tag) => [tag, aggregateScores(rows.filter((row) => row.tags.includes(tag)))]));
+metrics.bySplit = Object.fromEntries([...new Set(rows.map((row) => row.split))].map((split) => [split, aggregateScores(rows.filter((row) => row.split === split))]));
+writeFileSync(join(path, "metrics.json"), JSON.stringify(metrics, null, 2));
+const previous = readFileSync(join(path, "summary.md"), "utf8");
+const limitations = previous.slice(previous.indexOf("限制："));
+const percent = (value) => value === null ? "N/A" : `${(value * 100).toFixed(1)}%`;
+const strictRows = Object.entries(metrics.overall.micro).map(([kind, c]) => `| ${kind} | ${c.correct}/${c.predicted}/${c.expected} | ${percent(c.precision)} | ${percent(c.recall)} |`).join("\n");
+const supportedRows = Object.entries(metrics.overall.supportedMicro).map(([kind, c]) => `| ${kind} | ${c.correct}/${c.predicted}/${c.expected} | ${percent(c.precision)} | ${percent(c.recall)} |`).join("\n");
+const table = `${strictRows}\n\n上表保持原严格首条 span 精确匹配。下表要求完整语义键/断言与多条有效引用对 gold 必要原文的联合覆盖，只忽略标点/空白；不覆盖旧分数。\n\n| 支持证据匹配 | 正确/输出/标注 | Precision | Recall |\n|---|---|---|---|\n${supportedRows}`;
+writeFileSync(join(path, "summary.md"), `# 语义质量评测 ${metrics.startedAt}\n\n模式 ${metrics.mode}；${JSON.stringify(metrics.identity)}。语料 ${rows.length} 例；预算上限 ${metrics.budget.maxCases} 例、${metrics.budget.maxCalls} 次调用；实际 ${metrics.modelCalls} 次。失败 ${metrics.failures.length}，repair ${metrics.repairs}。\n\n| 通道 | 正确/输出/标注 | Precision | Recall |\n|---|---|---|---|\n${table}\n\n精确证据 ${percent(metrics.overall.evidence.rate)}（${metrics.overall.evidence.correct}/${metrics.overall.evidence.total}）；断言 ${percent(metrics.overall.assertion.accuracy)}（${metrics.overall.assertion.correct}/${metrics.overall.assertion.eligible}）；实体链接 ${percent(metrics.overall.entityLinking.accuracy)}（${metrics.overall.entityLinking.correct}/${metrics.overall.entityLinking.eligible}）。PARTIAL ${metrics.overall.partialCases}，空输出 ${metrics.overall.emptyCases}，未消歧实体 ${metrics.overall.unresolvedEntities}。自动 Canon 激活 ${metrics.unsafeCanonAcceptance}。\n\n输入 token ${metrics.usage.inputTokens}，输出 token ${metrics.usage.outputTokens}，未返回 usage ${metrics.usage.missingUsageCalls} 次；累计 ${Math.round(metrics.totalDurationMs / 1000)} 秒。单价未知，不估算金额。\n\n已用 scorer ${metrics.scorerVersion} 重新评分持久响应，未重复调用模型。\n\n${limitations}`);
+console.log(JSON.stringify({ mode: metrics.mode, cases: rows.length, failures: metrics.failures.length, ...metrics.overall }, null, 2));

@@ -1,0 +1,55 @@
+// Element Plus 主题定制 - 织机 Calm Literary Authoring IDE
+@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+  $colors: (
+    'primary': (
+      'base': #0f766e,
+    ),
+    'success': (
+      'base': #059669,
+    ),
+    'warning': (
+      'base': #d97706,
+    ),
+    'danger': (
+      'base': #dc2626,
+    ),
+    'error': (
+      'base': #dc2626,
+    ),
+    'info': (
+      'base': #57534e,
+    ),
+  ),
+  $text-color: (
+    'primary': #1c1917,
+    'regular': #44403c,
+    'secondary': #78716c,
+    'placeholder': #a8a29e,
+  ),
+  $border-color: (
+    'base': #e5dfd5,
+    'light': #ece7df,
+    'lighter': #f2eee8,
+    'extra-light': #f6f3ee,
+  ),
+  $fill-color: (
+    'base': #f4f0e8,
+    'light': #f7f4ee,
+    'lighter': #faf8f4,
+    'extra-light': #fcfbf9,
+  ),
+  $bg-color: (
+    'base': #ffffff,
+    'page': #faf8f4,
+    'overlay': #ffffff,
+  ),
+  $border-radius: (
+    'base': 8px,
+    'small': 6px,
+    'round': 20px,
+    'circle': 100%,
+  ),
+  $font-family: (
+    'base': '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif',
+  )
+);

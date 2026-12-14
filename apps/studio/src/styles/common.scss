@@ -1,0 +1,395 @@
+/* 全局通用样式 — 织机 Calm Literary Authoring IDE */
+
+/* 导入统一主题系统 */
+@use './themes.scss' as *;
+@use './editor-tokens.scss' as *;
+@use './nos-semantic-tokens.scss' as *;
+@use './nos-workbench.scss' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--nos-font-ui);
+  background-color: var(--nos-surface-0);
+  color: var(--nos-text-primary);
+  min-width: 0;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+.manuscript-content,
+.prose-manuscript {
+  font-family: var(--nos-font-manuscript);
+}
+
+code, pre, .font-mono, .nos-code {
+  font-family: var(--nos-font-mono);
+}
+
+body.desktop-runtime {
+  min-width: 1200px;
+  overflow-x: auto;
+}
+
+body.web-runtime {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 优雅低存在感滚动条（可见可拖，不喧宾夺主） */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* 清晰可访问的键盘焦点环 */
+:focus-visible {
+  outline: 2px solid var(--nos-accent);
+  outline-offset: 2px;
+}
+
+/* 背景图容器 */
+.ink-bg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ink-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 纸张纹理 */
+.paper-texture {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 统一卡片容器（安静克制，无突兀抖动） */
+.fusion-card {
+  background: var(--nos-surface-1);
+  border-radius: var(--nos-radius-lg);
+  box-shadow: var(--nos-shadow-xs);
+  border: 1px solid var(--nos-border);
+  transition: border-color var(--nos-duration) var(--nos-ease),
+    box-shadow var(--nos-duration) var(--nos-ease),
+    background-color var(--nos-duration) var(--nos-ease);
+}
+
+/* 工具类 */
+.text-ink-main { color: var(--ink-main); }
+.text-ink-sec { color: var(--ink-sec); }
+.text-ink-accent { color: var(--ink-accent); }
+.bg-ink-main { background-color: var(--ink-main); }
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===== Element Plus 统一覆盖（三套主题全量一致） ===== */
+.el-button {
+  font-family: var(--nos-font-ui);
+  border-radius: var(--nos-radius-sm);
+  font-weight: 500;
+  transition: all var(--nos-duration-fast) var(--nos-ease);
+
+  i.fa-solid,
+  i.fa-regular {
+    &:not(:only-child):not(:last-child) {
+      margin-right: 6px;
+    }
+    &:not(:only-child):last-child {
+      margin-left: 6px;
+    }
+  }
+}
+
+.el-button--primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-color);
+
+  &:hover,
+  &:focus {
+    background: var(--btn-primary-hover-bg);
+    border-color: var(--btn-primary-hover-bg);
+    color: var(--btn-primary-hover-color);
+  }
+}
+
+.el-button--small {
+  i.fa-solid,
+  i.fa-regular {
+    font-size: 13px;
+  }
+}
+
+.el-radio-button {
+  i.fa-solid,
+  i.fa-regular {
+    font-size: 13px;
+  }
+}
+
+.el-dialog {
+  background: var(--nos-surface-1);
+  border: 1px solid var(--nos-border);
+  border-radius: var(--nos-radius-lg);
+  box-shadow: var(--nos-shadow-lg);
+}
+
+.el-dialog__header {
+  .el-dialog__title {
+    color: var(--nos-text-primary);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .el-dialog__headerbtn {
+    .el-dialog__close {
+      color: var(--nos-text-secondary);
+      transition: color var(--nos-duration-fast) ease;
+    }
+
+    &:hover .el-dialog__close {
+      color: var(--nos-accent);
+    }
+  }
+}
+
+.el-popper.is-light,
+.el-dropdown__popper,
+.el-select__popper {
+  background: var(--nos-surface-overlay) !important;
+  border-color: var(--nos-border) !important;
+  color: var(--nos-text-primary) !important;
+  box-shadow: var(--nos-shadow-md) !important;
+}
+
+.el-dropdown-menu {
+  background: var(--nos-surface-overlay) !important;
+  border: none !important;
+  padding: 6px !important;
+}
+
+.el-dropdown-menu__item {
+  border-radius: var(--nos-radius-sm);
+  color: var(--nos-text-primary) !important;
+  padding: 7px 12px !important;
+  font-size: 13px;
+
+  &:hover,
+  &:focus {
+    background: var(--nos-surface-3) !important;
+    color: var(--nos-text-primary) !important;
+  }
+
+  &.is-active {
+    background: var(--nos-accent-bg) !important;
+    color: var(--nos-accent) !important;
+    font-weight: 600;
+  }
+}
+
+.el-message-box {
+  background: var(--nos-surface-1) !important;
+  border: 1px solid var(--nos-border) !important;
+  border-radius: var(--nos-radius-lg) !important;
+  box-shadow: var(--nos-shadow-lg) !important;
+  color: var(--nos-text-primary) !important;
+}
+
+.danger-confirm-btn,
+.work-delete-confirm-btn {
+  background: var(--state-info) !important;
+  border-color: var(--state-info) !important;
+  color: var(--state-danger-strong-on) !important;
+
+  &:hover,
+  &:focus {
+    background: var(--state-danger-strong-bg) !important;
+    border-color: var(--state-danger-strong-bg) !important;
+    color: var(--state-danger-strong-on) !important;
+  }
+
+  &:active {
+    background: var(--state-danger-on) !important;
+    border-color: var(--state-danger-on) !important;
+    color: var(--state-danger-strong-on) !important;
+  }
+}
+
+.ink-confirm {
+  background: var(--nos-surface-1) !important;
+  border: 1px solid var(--nos-border) !important;
+  color: var(--nos-text-primary) !important;
+  box-shadow: var(--nos-shadow-lg) !important;
+}
+
+.ink-confirm .el-message-box__title,
+.ink-confirm .el-message-box__content {
+  color: var(--nos-text-primary) !important;
+}
+
+.ink-confirm .el-message-box__message,
+.ink-confirm .el-message-box__headerbtn .el-message-box__close {
+  color: var(--nos-text-secondary) !important;
+}
+
+.ink-confirm .el-message-box__status {
+  color: var(--state-warning) !important;
+}
+
+.ink-confirm .el-button:not(.ink-confirm-btn) {
+  background: var(--btn-outline-bg) !important;
+  border-color: var(--btn-outline-border) !important;
+  color: var(--ink-main) !important;
+
+  &:focus,
+  &:focus-visible {
+    background: var(--btn-outline-bg) !important;
+    border-color: var(--btn-outline-border) !important;
+    color: var(--ink-main) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--btn-outline-border) 48%, transparent) !important;
+  }
+
+  &:hover {
+    background: var(--btn-outline-hover-bg) !important;
+    border-color: var(--btn-ghost-hover-border) !important;
+    color: var(--ink-main) !important;
+  }
+}
+
+.ink-confirm-btn,
+.ink-confirm-btn.el-button,
+.ink-confirm-btn.el-button--primary {
+  background: var(--btn-primary-bg) !important;
+  border-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-color) !important;
+
+  &:focus,
+  &:focus-visible {
+    background: var(--btn-primary-bg) !important;
+    border-color: var(--btn-primary-bg) !important;
+    color: var(--btn-primary-color) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--btn-primary-bg) 32%, transparent) !important;
+  }
+
+  &:hover {
+    background: var(--btn-primary-hover-bg) !important;
+    border-color: var(--btn-primary-hover-bg) !important;
+    color: var(--btn-primary-hover-color) !important;
+  }
+}
+
+.el-menu {
+  background-color: transparent !important;
+  border: none !important;
+}
+
+.el-menu-item {
+  color: var(--ink-sec) !important;
+  border-radius: var(--nos-radius-sm);
+
+  &:hover {
+    background: var(--nav-hover-bg) !important;
+    color: var(--ink-main) !important;
+  }
+
+  &.is-active {
+    background: var(--nav-active-bg) !important;
+    color: var(--nav-active-color) !important;
+    font-weight: 600 !important;
+  }
+}
+
+/* 页面过渡动画 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.16s var(--nos-ease);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Font Awesome 图标对齐 */
+i.fa-solid,
+i.fa-regular {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* NProgress 进度条随主题配色 */
+#nprogress .bar {
+  background: var(--nos-accent) !important;
+  height: 2px !important;
+}
+
+/* 切主题单帧禁用过渡，避免各表面背景色插值步调不一致造成灰闪 */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}

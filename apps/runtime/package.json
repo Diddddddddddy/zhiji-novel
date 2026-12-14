@@ -1,0 +1,30 @@
+{
+  "name": "@narrative-os/runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "narrative-runtime": "./dist/main.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.1.0",
+    "@narrative-os/agent-adapter": "workspace:*",
+    "@narrative-os/contracts": "workspace:*",
+    "@narrative-os/kernel": "workspace:*",
+    "@narrative-os/storage-sqlite": "workspace:*"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/server-filesystem": "2026.8.31"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@narrative-os/devtools",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-only Development Test Host for Narrative OS",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@narrative-os/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "typescript": "5.9.3"
+  }
+}
